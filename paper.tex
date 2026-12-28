@@ -1,0 +1,887 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Spec}{Spec}
+\renewcommand{\Re}{\RePart}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\copt}{c_{\star}}
+
+\title[Sharp Brouwer-Type Bounds for Signed and Magnetic Laplacians]{%
+Sharp Brouwer-Type Eigenvalue Sum Bounds for\\
+Signed and Magnetic Graph Laplacians}
+
+\author{Research Manuscript}
+\date{December 29, 2026}
+
+\subjclass[2020]{Primary 05C50, 05C22; Secondary 15A42, 05B20, 42C15}
+\keywords{Brouwer's Laplacian conjecture, signed graphs, magnetic Laplacian, Hermitian unit-gain graphs, Ky Fan's variational principle, Lorentzian bilinear form, regular two-graphs, Taylor's unitary two-graph, Hadamard matrices, equiangular tight frames}
+
+\begin{document}
+
+\begin{abstract}
+Brouwer's Laplacian conjecture---recently resolved for both the combinatorial Laplacian $L(G)$ and the signless Laplacian $Q(G)$---asserts that the sum $S_k$ of the $k$ largest eigenvalues of a simple graph $G$ with $m$ edges satisfies $S_k \le m + \binom{k+1}{2}$. In sharp contrast, for signed graph Laplacians $L_\sigma(G) = D(G) - A_\sigma(G)$, Wang and Hou's conjectural bound $S_k \le m + \binom{k+1}{2} + 1$ was refuted by Bahmani, and Cooper showed that random signed complete graphs violate $m + \binom{k+1}{2}$ by $\Omega(k)$. The true order of magnitude and optimal constants governing the universal excess $S_k(L_\Phi) - m$ over all signed and complex unit-gain (magnetic) graphs have remained unknown.
+
+In this paper, we determine the exact asymptotic law of the Brouwer excess for all signed graphs and, more generally, all $[0,1]$-weighted Hermitian contraction-gain (magnetic) Laplacians $L_\Phi$, both globally and within every chromatic class $\chi(G) \le r$. Setting $\copt := 3 \cdot 2^{-7/3} \approx 0.595275$, we prove that for every $[0,1]$-weighted Hermitian contraction-gain graph $\Phi$ of total edge weight $m$ and every $1 \le k \le n$,
+\[
+S_k(L_\Phi) < m + \binom{k+1}{2} + \copt\, k^{4/3},
+\]
+and via a sharpened shifted pointwise decoupling lemma that retains the diagonal energy $-\frac{1}{2}\sum_u p_u^2$, we prove that for all $k \ge 16$,
+\[
+S_k(L_\Phi) \le m + \frac{k^2}{2} + \copt\, k^{4/3} - \frac{k}{4} + O(k^{2/3}),
+\]
+where the linear term $-\frac{1}{4}k$ matches the exact third-order expansion of an ideal equiangular tight frame on $K_{k+t}$. Using the $2$-blow-up of Taylor's unitary regular two-graph over $\F_{q^2}^3$ together with a Ky Fan subspace-averaging argument and prime gap estimates, we show that the $k^{4/3}$ law is asymptotically sharp already for unweighted real signed complete graphs:
+\[
+\lim_{k \to \infty} \frac{\sup_{(G,\sigma)} \bigl(S_k(L_\sigma(G)) - |E(G)|\bigr) - \frac{1}{2}k^2}{k^{4/3}}
+= \lim_{k \to \infty} \frac{\sup_{(G,\varphi)} \bigl(S_k(L_\varphi(G)) - |E(G)|\bigr) - \frac{1}{2}k^2}{k^{4/3}}
+= \frac{3}{2^{7/3}},
+\]
+with the third-order gap narrowed to at most $\frac{1}{4}k$.
+
+For graphs of bounded chromatic number $\chi(G) \le r$ ($r \ge 2$), we prove a new Lorentzian off-diagonal trace inequality for positive semidefinite partitions $\sum_{a=1}^r M_a \preceq I$ and combine it with a heavy--light threshold decomposition to obtain the universal sharp upper bound
+\[
+S_k(L_\Phi) \le m + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + \copt\, k^{4/3}\right) + O(k^{7/6}),
+\]
+and prove via random $r$-partition averaging of the Taylor $2$-blow-up (and explicit unbalanced Paley--Hadamard blow-ups with $O(k)$ error for $r = 2$) that the exact asymptotic $k^{4/3}$ constant over all $r$-colorable signed and magnetic graphs is $(1 - \frac{1}{r})\copt$. We also establish a clique-number bound for general $K_{r+1}$-free magnetic graphs via Motzkin--Straus, a Hermitian $r$-partite pinching bound for balanced complete $r$-partite graphs $T(n,r)$, exact complete-graph extremality via equiangular tight frames, and a strict real-versus-complex separation already at $(n,k) = (4,2)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+Let $G = (V,E)$ be a simple undirected graph of order $n = |V|$ and size $m = |E|$ with degree matrix $D(G)$ and adjacency matrix $A(G)$. Denote the eigenvalues of its combinatorial Laplacian $L(G) = D(G) - A(G)$ in non-increasing order by $\lambda_1(L(G)) \ge \lambda_2(L(G)) \ge \dots \ge \lambda_n(L(G)) = 0$, and let $S_k(M) := \sum_{i=1}^k \lambda_i(M)$ denote the sum of the $k$ largest eigenvalues of a Hermitian matrix $M$ of order $n$.
+
+In 2010, Brouwer~\cite{BrouwerHaemers2012} conjectured that for every simple graph $G$ and every integer $1 \le k \le n$,
+\begin{equation}\label{eq:brouwer}
+S_k(L(G)) \le m + \binom{k+1}{2}.
+\end{equation}
+An analogous inequality for the signless Laplacian $Q(G) = D(G) + A(G)$,
+\begin{equation}\label{eq:signless-brouwer}
+S_k(Q(G)) \le m + \binom{k+1}{2},
+\end{equation}
+was conjectured by Ashraf, Omidi, and Tayfeh-Rezaie~\cite{AOT2013}. After fifteen years of partial progress across numerous graph classes, both conjectures were recently resolved in full generality: Kothari and Tudose~\cite{KT2026} proved Brouwer's Laplacian conjecture~\eqref{eq:brouwer} (and established its equivalence with the Grone--Merris--Bai theorem on split graphs), and Yuan and Zhang~\cite{YZ2026} proved the signless Laplacian conjecture~\eqref{eq:signless-brouwer}.
+
+Both $L(G)$ and $Q(G)$ are the extreme boundary cases ($\varphi \equiv +1$ and $\varphi \equiv -1$) of the broader and physically fundamental family of \emph{signed graph Laplacians} and \emph{complex unit-gain (magnetic) Laplacians}. Recall that a \emph{complex unit-gain graph} (or \emph{magnetic graph}) $\Phi = (G,\varphi)$ consists of a simple graph $G=(V,E)$ together with a gain function $\varphi : \vec{E} \to \T := \{z \in \C : |z|=1\}$ on oriented edges satisfying $\varphi(v,u) = \overline{\varphi(u,v)}$. When $\varphi$ takes values in $\{-1,+1\}$, $\Phi$ is a \emph{signed graph} $\Sigma = (G,\sigma)$ in the sense of Zaslavsky~\cite{Zaslavsky1982}. More generally, we consider a \emph{$[0,1]$-weighted Hermitian contraction-gain graph} $\Phi = (V, w, \varphi)$, where $w : \binom{V}{2} \to [0,1]$ assigns symmetric edge weights $w_{uv} = w_{vu} \in [0,1]$ with total weight $m := \sum_{u < v} w_{uv}$, and $\varphi(u,v) \in \C$ satisfies $\varphi(v,u) = \overline{\varphi(u,v)}$ and $|\varphi(u,v)| \le 1$. Its \emph{magnetic Laplacian} $L_\Phi \in \C^{n \times n}$ is the Hermitian positive semidefinite matrix defined by
+\[
+(L_\Phi)_{uu} = \sum_{v \ne u} w_{uv}, \qquad (L_\Phi)_{uv} = -w_{uv}\varphi(u,v) \quad (u \ne v),
+\]
+with associated quadratic form
+\[
+x^* L_\Phi x = \sum_{u < v} w_{uv}\Bigl(|x_u|^2 + |x_v|^2 - 2\Re\bigl(\varphi(u,v)\overline{x_u}x_v\bigr)\Bigr) \ge 0 \qquad (x \in \C^n).
+\]
+Magnetic Laplacians arise ubiquitously in discrete gauge theory, tight-binding models in magnetic fields, directed network analysis, synchronization, and the spectral theory of signed graphs and regular two-graphs.
+
+Because $L(G)$ and $Q(G)$ both obey~\eqref{eq:brouwer}--\eqref{eq:signless-brouwer}, it was natural to ask whether signed or magnetic Laplacians obey a similar bound. Indeed, Wang and Hou~\cite{WangHou2018} conjectured that every signed graph $\Sigma = (G,\sigma)$ satisfies $S_k(L_\Sigma) \le m + \binom{k+1}{2} + 1$. However, Bahmani~\cite{Bahmani2018} refuted this conjecture by finding explicit counterexamples on signed $K_7$ and $K_8$ for $k = 4,5$. Subsequently, Cooper~\cite{Cooper2021} showed that a uniformly random signing of $K_n$ asymptotically almost surely violates Brouwer's bound~\eqref{eq:brouwer} by $\Omega(n)$ (i.e., $\Omega(k)$ at $k = n - \Theta(\sqrt{n})$).
+
+This leaves a fundamental open problem in spectral graph theory:
+\begin{quote}
+\emph{For a fixed integer $k \ge 1$, is the Brouwer excess $S_k(L_\Phi) - m$ uniformly bounded by a function of $k$ alone (independent of $n$ and $m$) over all signed and magnetic graphs? If so, what are its exact asymptotic growth rate and optimal constants as $k \to \infty$, both globally and within natural structural classes such as $r$-colorable or $K_{r+1}$-free graphs?}
+\end{quote}
+A priori it is not obvious that $S_k(L_\Phi) - m$ is bounded independently of $n$ and $m$, nor whether the true deviation above $\frac{1}{2}k^2$ is $\Theta(k)$ (as suggested by random signed complete graphs), $\Theta(k^{3/2})$, or an intermediate power, nor whether complex phases $\varphi \in \T$ permit a strictly larger asymptotic excess than real signs $\sigma \in \{-1,+1\}$.
+
+\subsection{Main Results}
+We resolve these questions completely. Define the universal real-signed and complex-magnetic Brouwer excess functions by
+\[
+E_{\R}(k) := \sup_{(G,\sigma)} \Bigl(S_k\bigl(L_\sigma(G)\bigr) - |E(G)|\Bigr),
+\qquad
+E_{\C}(k) := \sup_{(G,\varphi)} \Bigl(S_k\bigl(L_\varphi(G)\bigr) - |E(G)|\Bigr),
+\]
+where the suprema range over all finite simple graphs $G$ of order $n \ge k$ and all sign functions $\sigma : E(G) \to \{-1,+1\}$ (respectively, unit-gain functions $\varphi : \vec{E}(G) \to \T$). Similarly, for each integer $r \ge 2$, let $E_{\R}^{(r)}(k)$ and $E_{\C}^{(r)}(k)$ denote the corresponding suprema restricted to simple graphs $G$ with chromatic number $\chi(G) \le r$. Clearly $E_{\R}(k) \le E_{\C}(k)$ and $E_{\R}^{(r)}(k) \le E_{\C}^{(r)}(k)$. Set
+\[
+\copt := \frac{3}{2^{7/3}} = \frac{3}{4 \cdot 2^{1/3}} \approx 0.59527539.
+\]
+
+Our first main theorem gives both a clean all-$k$ universal upper bound and a sharpened third-order bound whose linear term is $-\frac{1}{4}k$.
+
+\begin{theorem}[Universal Magnetic Brouwer Bound]\label{thm:main-upper}
+Let $\Phi = (V, w, \varphi)$ be a $[0,1]$-weighted Hermitian contraction-gain graph of order $n$ and total edge weight $m = \sum_{u < v} w_{uv}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every integer $1 \le k \le n$ and every real parameter $\beta \ge 1$,
+\begin{equation}\label{eq:parametric-upper}
+S_k(L_\Phi) \le m + \left(1 + \frac{1}{8\beta(2\beta - 1)}\right)\frac{k^2}{2}\left(1 - \frac{1}{n}\right) + \beta k.
+\end{equation}
+In particular, for every $1 \le k \le n$ (independently of $n$ and $m$),
+\begin{equation}\label{eq:clean-all-k}
+S_k(L_\Phi) < m + \binom{k+1}{2} + \frac{3}{2^{7/3}}\, k^{4/3}.
+\end{equation}
+
+\item \emph{Sharpened third-order bound.} For every $1 \le k \le n$ and every real parameter $\beta \ge \frac{5}{4}$,
+\begin{equation}\label{eq:shifted-parametric}
+S_k(L_\Phi) \le m + \frac{k^2}{2} + \frac{2\beta - 1}{64\beta^2(\beta - 1)}\,k^2 + \left(\beta - \frac{1}{2}\right)k.
+\end{equation}
+In particular, for every integer $k \ge 16$,
+\begin{equation}\label{eq:sharp-linear}
+S_k(L_\Phi) \le m + \frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} - \frac{k}{4} + \frac{46\,k^{4/3}}{3 \cdot 2^{7/3}\bigl(2^{7/3}k^{2/3} - \frac{46}{3}\bigr)}
+= m + \frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} - \frac{k}{4} + O(k^{2/3}).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Thus, the quadratic term $\frac{1}{2}k^2$ of Brouwer's bound survives intact for all weighted magnetic Laplacians, while the sub-quadratic correction is uniformly bounded by $\copt\, k^{4/3} - \frac{1}{4}k + O(k^{2/3})$, completely independent of $n$ and $m$. Remarkably, the linear coefficient $-\frac{1}{4}k$ in~\eqref{eq:sharp-linear} agrees identically with the third-order expansion of an ideal equiangular tight frame on $K_{k+t}$ at $t = (k/2)^{2/3}$ (see Remark~\ref{rem:etf-third-order}).
+
+Our second main theorem shows that the exponent $4/3$ and the exact constant $\copt = 3 \cdot 2^{-7/3}$ are both \emph{sharp}---and are already attained by unweighted real signed complete graphs.
+
+\begin{theorem}[Asymptotic Sharpness via Taylor's Unitary Two-Graph]\label{thm:main-lower}
+For every odd prime power $q$, set $N = q^3 + 1$, $n = 2N = 2(q^3 + 1)$, $t = q^2 - q + 1$, and $k = n - t = 2q^3 - q^2 + q + 1$. There exists an explicit real signed complete graph $\Sigma_q = (K_n, \sigma_q)$ (the $2$-blow-up of Taylor's unitary regular two-graph over $\F_{q^2}^3$) such that
+\begin{equation}\label{eq:taylor-exact}
+S_k\bigl(L_{\Sigma_q}(K_n)\bigr) = \binom{n}{2} + \frac{k^2}{2} + \frac{3}{2}q^4 - 2q^3 + \frac{5}{2}q^2 - q + \frac{1}{2}
+= \binom{n}{2} + \frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} - \frac{k}{2} + O(k^{2/3}).
+\end{equation}
+Furthermore, for every sufficiently large integer $k$, there exists a real signed complete graph $(K_{n'}, \sigma)$ satisfying
+\begin{equation}\label{eq:all-k-lower}
+S_k\bigl(L_\sigma(K_{n'})\bigr) \ge \binom{n'}{2} + \frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} - O(k^{1.175}).
+\end{equation}
+Consequently, the universal signed and magnetic Brouwer excesses coincide asymptotically to second order:
+\begin{equation}\label{eq:exact-limit}
+\lim_{k \to \infty} \frac{E_{\R}(k) - \frac{1}{2}k^2}{k^{4/3}}
+= \lim_{k \to \infty} \frac{E_{\C}(k) - \frac{1}{2}k^2}{k^{4/3}}
+= \frac{3}{2^{7/3}},
+\end{equation}
+and the third-order linear term is pinned down to $[-\frac{1}{2}, -\frac{1}{4}]$ along the sequence $k = 2q^3 - q^2 + q + 1$.
+\end{theorem}
+
+Note how sharply this contrasts with random signed complete graphs (Cooper~\cite{Cooper2021}): because the spectrum of a random $\pm 1$ Wigner matrix obeys the semicircle law on $[-2\sqrt{n}, 2\sqrt{n}]$, excluding its $t$ largest eigenvalues yields at most $2t\sqrt{n} - \frac{1}{2}t^2 \le 2n = O(k)$ above $m + \frac{1}{2}k^2$. Reaching the true $\Theta(k^{4/3})$ threshold requires highly structured algebraic sign patterns whose spectra exhibit massive eigenvalue concentration at the extremal edge, precisely as occurs in $2$-blow-ups of regular two-graphs with $t \asymp n^{2/3}$.
+
+Our third main theorem completely determines the exact asymptotic $k^{4/3}$ law for \emph{every} chromatic class $\chi(G) \le r$ ($r \ge 2$), establishes a sharper $O(k)$ bound on balanced complete $r$-partite graphs $T(n,r)$ (with a completely explicit Paley--Hadamard construction for $r = 2$), and gives a clique-number bound for general $K_{r+1}$-free graphs.
+
+\begin{theorem}[Exact Law for $r$-Colorable Graphs and $K_{r+1}$-Free Refinements]\label{thm:turan-brouwer}
+Let $r \ge 2$ be an integer.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Universal sharp bound for all $r$-colorable magnetic graphs.} Let $\Phi = (G, w, \varphi)$ be a $[0,1]$-weighted Hermitian contraction-gain graph whose support graph $G$ is $r$-colorable ($\chi(G) \le r$). Then for every integer $k \ge 64$ (with $k \le n$),
+\begin{equation}\label{eq:r-colorable-upper}
+S_k(L_\Phi) \le m + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + \frac{3}{2^{7/3}}\,k^{4/3}\right) + \left(1 + \frac{12}{2^{7/3}}\left(1 - \frac{1}{r}\right)\right) k^{7/6}.
+\end{equation}
+
+\item \emph{Asymptotic sharpness for every $r \ge 2$.} For every integer $r \ge 2$ and every sufficiently large integer $k$, there exists a real signing $\sigma$ of a balanced complete $r$-partite graph $T(n',r)$ such that
+\begin{equation}\label{eq:r-partite-lower}
+S_k\bigl(L_\sigma(T(n',r))\bigr) \ge |E(T(n',r))| + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + \frac{3}{2^{7/3}}\,k^{4/3}\right) - O(k^{1.175}).
+\end{equation}
+Consequently, for every $r \ge 2$,
+\begin{equation}\label{eq:r-colorable-limit}
+\lim_{k \to \infty} \frac{E_{\R}^{(r)}(k) - \left(1 - \frac{1}{r}\right)\frac{k^2}{2}}{k^{4/3}}
+= \lim_{k \to \infty} \frac{E_{\C}^{(r)}(k) - \left(1 - \frac{1}{r}\right)\frac{k^2}{2}}{k^{4/3}}
+= \left(1 - \frac{1}{r}\right)\frac{3}{2^{7/3}}.
+\end{equation}
+In particular, for bipartite graphs ($r = 2$), the exact constant is $\frac{3}{2^{10/3}} \approx 0.297638$, and an explicit unbalanced Paley--Hadamard blow-up on $K_{N,N}$ achieves $S_k(L_\sigma(K_{N,N})) \ge N^2 + \frac{1}{4}k^2 + \frac{3}{2^{10/3}}k^{4/3} - O(k)$ for all sufficiently large $k$.
+
+\item \emph{Sharper $O(k)$ bound on balanced complete $r$-partite graphs.} For every Hermitian contraction-gain function $\varphi$ on $T(n,r)$ ($r \mid n$) and every $2 \le k \le n$,
+\begin{equation}\label{eq:turan-sharp-upper}
+S_k\bigl(L_\Phi(T(n,r))\bigr) \le |E(T(n,r))| + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} + \frac{k}{2} + \frac{7}{2^{8/3}}\, k^{2/3} + \frac{1}{2}\right).
+\end{equation}
+
+\item \emph{General $K_{r+1}$-free magnetic graphs.} Let $\Phi = (G, w, \varphi)$ be a $[0,1]$-weighted Hermitian contraction-gain graph whose support graph $G$ is $K_{r+1}$-free ($\omega(G) \le r$). Then for every $1 \le k \le n$ and every $\beta \ge 1$,
+\[
+S_k(L_\Phi) \le m + \left(1 - \frac{1}{r}\right)\left(1 + \frac{1}{8\beta(2\beta - 1)}\right)\frac{k^2}{2} + \beta k,
+\]
+and in particular, for all $k \ge 4$,
+\begin{equation}\label{eq:kr1-free}
+S_k(L_\Phi) < m + \left(1 - \frac{1}{r}\right)\frac{k^2}{2} + \frac{3}{2^{7/3}}\left(1 - \frac{1}{r}\right)^{1/3} k^{4/3} + \frac{k}{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Finally, we analyze exact extremality on complete graphs and establish the small-$k$ dichotomy between real signed graphs and complex magnetic graphs.
+
+\begin{theorem}[Complete-Graph Extremals and Small-$k$ Dichotomy]\label{thm:small-k}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every complex unit-gain complete graph $(K_n, \varphi)$ and every $1 \le k \le n$,
+\begin{equation}\label{eq:Kn-exact}
+S_k\bigl(L_\varphi(K_n)\bigr) \le k(n-1) + \sqrt{(n-1)k(n-k)},
+\end{equation}
+with equality if and only if the Hermitian adjacency matrix $A_\varphi$ has exactly two distinct eigenvalues, namely $-\sqrt{(n-1)(n-k)/k}$ of multiplicity $k$ and $+\sqrt{(n-1)k/(n-k)}$ of multiplicity $n-k$ (equivalently, the eigenprojection onto the top $k$-dimensional eigenspace of $L_\varphi(K_n)$ defines an equiangular tight frame of $n$ vectors in $\C^k$).
+
+\item At $k=1$, Brouwer's bound holds universally: $S_1(L_\Phi) \le m + 1$ for every unweighted Hermitian contraction-gain graph $\Phi$.
+
+\item At $k=2$, Brouwer's bound $m + \binom{3}{2} = m + 3$ already fails for both real signed and complex magnetic graphs on $K_4$, and there is a strict real-versus-complex separation on $K_4$:
+\[
+\max_{\sigma \in \{\pm 1\}^{E(K_4)}} S_2\bigl(L_\sigma(K_4)\bigr) = 7 + \sqrt{5}
+< 6 + 2\sqrt{3} = \max_{\varphi \in \T^{\vec{E}(K_4)}} S_2\bigl(L_\varphi(K_4)\bigr).
+\]
+At $k=3$, the $6 \times 6$ icosahedral symmetric conference matrix on $K_6$ already gives $S_3(L_\sigma(K_6)) = 15 + 3\sqrt{5} > 21 = \binom{6}{2} + \binom{4}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Organization of the Paper}
+In Section~\ref{sec:pointwise}, we prove both the basic and the shifted pointwise decoupling inequalities (Lemmas~\ref{lem:pointwise} and~\ref{lem:pointwise-shifted}) via exact perfect-square factorizations. Section~\ref{sec:upper} applies Ky Fan's variational principle to prove Theorem~\ref{thm:main-upper} and Theorem~\ref{thm:turan-brouwer}(d). Section~\ref{sec:lower} constructs the $2$-blow-up of Taylor's unitary regular two-graph and carries out the Ky Fan subspace-averaging argument to prove Theorem~\ref{thm:main-lower}. Section~\ref{sec:partite} proves the Lorentzian off-diagonal trace lemma (Lemma~\ref{lem:lorentzian-trace}), the Hermitian $r$-partite positive square-energy pinching lemma (Lemma~\ref{lem:hermitian-pinching}), and the random $r$-partition and Paley--Hadamard constructions, establishing Theorem~\ref{thm:turan-brouwer}(a)--(c). Section~\ref{sec:smallk} proves Theorem~\ref{thm:small-k}, and Section~\ref{sec:open} concludes with remaining open problems.
+
+%======================================================================
+\section{Pointwise Decoupling Inequalities}\label{sec:pointwise}
+%======================================================================
+
+The engine of our universal upper bounds is a pair of sharp pointwise inequalities, each proved via a single perfect-square factorization.
+
+\begin{lemma}[Basic Pointwise Decoupling Lemma]\label{lem:pointwise}
+Let $\beta \ge 1$ be a real number. Let $p_u, p_v \in [0,1]$, set $q_u := 1 - p_u$ and $q_v := 1 - p_v$, and let $x \ge 0$ be a real number such that $x = 0$ whenever $q_u = 0$ or $q_v = 0$. Adopting the convention $0/0 := 0$, we have
+\begin{equation}\label{eq:pointwise}
+2x - q_u q_v \le \frac{1}{8\beta(2\beta - 1)}\, p_u p_v + \beta x^2 \left(\frac{1}{q_u} + \frac{1}{q_v}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $q_u = 0$ or $q_v = 0$, then $x = 0$ by hypothesis, so the left-hand side of~\eqref{eq:pointwise} equals $0$, while the right-hand side equals $\frac{1}{8\beta(2\beta-1)} p_u p_v \ge 0$.
+
+Assume now that $q_u, q_v \in (0,1]$. Completing the square in $x$ yields
+\[
+\beta x^2 \left(\frac{1}{q_u} + \frac{1}{q_v}\right) - 2x
+= \beta\frac{q_u + q_v}{q_u q_v}\left(x - \frac{q_u q_v}{\beta(q_u + q_v)}\right)^2 - \frac{q_u q_v}{\beta(q_u + q_v)}
+\ge -\frac{q_u q_v}{\beta(q_u + q_v)}.
+\]
+Therefore, to establish~\eqref{eq:pointwise} it suffices to prove that for all $q_u, q_v \in (0,1]$,
+\begin{equation}\label{eq:reduced-q}
+\frac{q_u q_v}{\beta(q_u + q_v)} - q_u q_v \le \frac{1}{8\beta(2\beta - 1)}(1 - q_u)(1 - q_v).
+\end{equation}
+Set $s := q_u + q_v \in (0,2]$ and $z := q_u q_v \in (0, s^2/4]$. If $s \ge 1/\beta$, then $\frac{1}{\beta s} - 1 \le 0$, so the left-hand side of~\eqref{eq:reduced-q} is nonpositive while the right-hand side is nonnegative.
+
+Assume now that $0 < s < 1/\beta$. Since $\beta \ge 1$, we have $s < 1$, whence $1 - s > 0$ and $(1 - q_u)(1 - q_v) = 1 - s + z > 0$. Moreover, $\frac{1}{\beta s} - 1 > 0$. Because $1 - s > 0$, the function $z \mapsto \frac{z}{1 - s + z} = 1 - \frac{1 - s}{1 - s + z}$ is strictly increasing on $(0, \infty)$. Since $z \le s^2/4$ by AM--GM, setting $q := s/2 \in (0, \frac{1}{2\beta}) \subset (0, \frac{1}{2}]$ gives
+\[
+\frac{\frac{q_u q_v}{\beta(q_u + q_v)} - q_u q_v}{(1 - q_u)(1 - q_v)}
+= \left(\frac{1}{\beta s} - 1\right)\frac{z}{1 - s + z}
+\le \left(\frac{1}{\beta s} - 1\right)\frac{s^2/4}{1 - s + s^2/4}
+= \frac{\frac{q}{2\beta} - q^2}{(1 - q)^2}.
+\]
+Finally, the exact identity
+\[
+(1 - q)^2 - 8\beta(2\beta - 1)\left(\frac{q}{2\beta} - q^2\right)
+= 1 - 2(4\beta - 1)q + (16\beta^2 - 8\beta + 1)q^2
+= \bigl(1 - (4\beta - 1)q\bigr)^2 \ge 0
+\]
+yields $\frac{\frac{q}{2\beta} - q^2}{(1 - q)^2} \le \frac{1}{8\beta(2\beta - 1)}$, completing the proof.
+\end{proof}
+
+To capture the negative diagonal energy $-\frac{1}{2}\sum_u p_u^2$ in Theorem~\ref{thm:main-upper}(b), we subtract the constant $\frac{1}{2}$ from $\frac{\beta}{q}$. Remarkably, this shifts the linear term from $\beta k$ to $(\beta - \frac{1}{2})k$ while perturbing the denominator of the quadratic coefficient only at order $O(\beta^{-2})$.
+
+\begin{lemma}[Shifted Pointwise Decoupling Lemma]\label{lem:pointwise-shifted}
+Let $\beta \ge \frac{5}{4}$ be a real number, and define $f_\beta(q) := \frac{\beta}{q} - \frac{1}{2}$ for $q \in (0,1]$ (so $f_\beta(q) \ge \beta - \frac{1}{2} \ge \frac{3}{4} > 0$). Under the same hypotheses on $p_u, p_v, q_u, q_v, x$ as in Lemma~\ref{lem:pointwise}, we have
+\begin{equation}\label{eq:pointwise-shifted}
+2x - q_u q_v \le \frac{2\beta - 1}{32\beta^2(\beta - 1)}\,p_u p_v + \bigl(f_\beta(q_u) + f_\beta(q_v)\bigr) x^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $q_u = 0$ or $q_v = 0$, then $x = 0$ and~\eqref{eq:pointwise-shifted} reduces to $0 \le \frac{2\beta - 1}{32\beta^2(\beta - 1)} p_u p_v$.
+
+Assume $q_u, q_v \in (0,1]$, and set $s := q_u + q_v \in (0,2]$ and $z := q_u q_v \in (0, s^2/4]$. Note that $z \le \min(q_u, q_v) \le s/2$, so $\beta s - z \ge (\beta - \frac{1}{2})s > 0$ and
+\[
+f_\beta(q_u) + f_\beta(q_v) = \frac{\beta s - z}{z} > 0.
+\]
+Completing the square in $x$ gives $\bigl(f_\beta(q_u) + f_\beta(q_v)\bigr)x^2 - 2x \ge -\frac{z}{\beta s - z}$. Thus it suffices to prove that for all $q_u, q_v \in (0,1]$,
+\begin{equation}\label{eq:shifted-reduced}
+z\left(\frac{1}{\beta s - z} - 1\right) \le \alpha(\beta)(1 - q_u)(1 - q_v), \qquad \alpha(\beta) := \frac{2\beta - 1}{32\beta^2(\beta - 1)}.
+\end{equation}
+If $\beta s - z \ge 1$, the left-hand side of~\eqref{eq:shifted-reduced} is nonpositive and~\eqref{eq:shifted-reduced} holds trivially.
+
+Assume now that $\beta s - z < 1$. We first claim that $s < 1$. Indeed, if $s \in [1,2]$, then $z \le s^2/4$, so $\beta s - z \ge \beta s - \frac{1}{4}s^2$. Since $s \mapsto \beta s - \frac{1}{4}s^2$ is concave on $[1,2]$, its minimum on $[1,2]$ is attained at an endpoint: at $s = 1$ its value is $\beta - \frac{1}{4} \ge 1$ (since $\beta \ge \frac{5}{4}$), and at $s = 2$ its value is $2\beta - 1 \ge \frac{3}{2} > 1$, contradicting $\beta s - z < 1$. Hence $0 < s < 1$, which implies $1 - s > 0$ and $(1 - q_u)(1 - q_v) = 1 - s + z > 0$.
+
+On the interval $z \in (0, s^2/4]$, both factors $z \mapsto \frac{1}{\beta s - z} - 1$ (which is positive at our $z$ and hence also on $[z, s^2/4]$) and $z \mapsto \frac{z}{1 - s + z}$ are positive and strictly increasing. Setting $q := s/2 \in (0, \frac{1}{2})$, we therefore obtain
+\[
+\frac{z\bigl(\frac{1}{\beta s - z} - 1\bigr)}{(1 - q_u)(1 - q_v)}
+= \left(\frac{1}{\beta s - z} - 1\right)\frac{z}{1 - s + z}
+\le \frac{\frac{q^2}{2\beta q - q^2} - q^2}{(1 - q)^2}
+= \frac{\frac{q}{2\beta - q} - q^2}{(1 - q)^2}.
+\]
+Because $q \in (0, \frac{1}{2})$, we have $2\beta - q > 2\beta - 1 > 0$, whence
+\[
+\frac{q}{2\beta - q} - q^2 = \frac{q}{2\beta} - \left(1 - \frac{1}{2\beta(2\beta - q)}\right)q^2 \le A q - B q^2,
+\]
+where $A := \frac{1}{2\beta}$ and $B := 1 - \frac{1}{2\beta(2\beta - 1)}$. Observe that
+\[
+B - A = 1 - \frac{1}{2\beta} - \frac{1}{2\beta(2\beta - 1)} = 1 - \frac{1}{2\beta - 1} = \frac{2(\beta - 1)}{2\beta - 1} > 0,
+\]
+and $\alpha(\beta) = \frac{A^2}{4(B - A)}$. Consequently, $\bigl(1 + \frac{A}{2\alpha(\beta)}\bigr)^2 = 1 + \frac{A}{\alpha(\beta)} + \frac{B - A}{\alpha(\beta)} = 1 + \frac{B}{\alpha(\beta)}$, which yields the perfect-square identity
+\[
+(1 - q)^2 - \frac{1}{\alpha(\beta)}(A q - B q^2)
+= 1 - \left(2 + \frac{A}{\alpha(\beta)}\right)q + \left(1 + \frac{B}{\alpha(\beta)}\right)q^2
+= \left(1 - \left(1 + \frac{A}{2\alpha(\beta)}\right)q\right)^2 \ge 0.
+\]
+Dividing by $\frac{1}{\alpha(\beta)}(1 - q)^2 > 0$ gives $\frac{A q - B q^2}{(1 - q)^2} \le \alpha(\beta)$, completing the proof.
+\end{proof}
+
+%======================================================================
+\section{Proof of the Universal and $K_{r+1}$-Free Upper Bounds}\label{sec:upper}
+%======================================================================
+
+We now prove Theorem~\ref{thm:main-upper} and Theorem~\ref{thm:turan-brouwer}(d).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-upper} and Theorem~\ref{thm:turan-brouwer}(d)]
+Let $\Phi = (V, w, \varphi)$ be a $[0,1]$-weighted Hermitian contraction-gain graph of order $n$ and total weight $m = \sum_{u < v} w_{uv}$, and let $1 \le k \le n$. By Ky Fan's variational principle~\cite{Fan1949},
+\[
+S_k(L_\Phi) = \max\Bigl\{\tr(P L_\Phi) : P \in \C^{n \times n},\; P = P^* = P^2,\; \tr(P) = k\Bigr\}.
+\]
+Choose an orthogonal projection $P$ of rank $k$ attaining this maximum. Set $p_u := P_{uu}$ and $q_u := 1 - p_u$ for $u \in V$. Then $p_u, q_u \in [0,1]$, $\sum_{u \in V} p_u = k$, and since $P^2 = P$,
+\begin{equation}\label{eq:proj-row}
+p_u = (P^2)_{uu} = p_u^2 + \sum_{v \ne u} |P_{uv}|^2
+\implies \sum_{v \ne u} |P_{uv}|^2 = p_u(1 - p_u) = p_u q_u \qquad (\forall u \in V).
+\end{equation}
+In particular, $q_u = 0 \implies P_{uv} = 0$ for all $v \ne u$.
+
+Using $|\varphi(u,v)| \le 1$ and the identity $p_u + p_v - 1 = p_u p_v - q_u q_v$, we expand
+\begin{align}
+S_k(L_\Phi) - m
+&= \sum_{u < v} w_{uv} \Bigl(p_u + p_v - 1 - 2\Re\bigl(\varphi(u,v) P_{vu}\bigr)\Bigr) \nonumber \\
+&\le \sum_{u < v} w_{uv}\, p_u p_v + \sum_{u < v} w_{uv}\bigl(2|P_{uv}| - q_u q_v\bigr). \label{eq:decomp}
+\end{align}
+
+\smallskip
+\noindent\textbf{Part (a) and Theorem~\ref{thm:turan-brouwer}(d).}
+Fix any $\beta \ge 1$. Applying Lemma~\ref{lem:pointwise} with $x = |P_{uv}|$ to each pair $u < v$ in~\eqref{eq:decomp} and using $0 \le w_{uv} \le 1$ together with nonnegativity of both right-hand terms of~\eqref{eq:pointwise}, we obtain
+\begin{equation}\label{eq:master-beta}
+S_k(L_\Phi) - m
+\le \left(1 + \frac{1}{8\beta(2\beta - 1)}\right) \sum_{u < v} w_{uv}\, p_u p_v
+     + \beta \sum_{u < v} |P_{uv}|^2 \left(\frac{1}{q_u} + \frac{1}{q_v}\right).
+\end{equation}
+By~\eqref{eq:proj-row}, the second sum satisfies
+\begin{equation}\label{eq:second-sum-k}
+\sum_{u < v} |P_{uv}|^2 \left(\frac{1}{q_u} + \frac{1}{q_v}\right)
+= \sum_{\substack{u \in V \\ q_u > 0}} \frac{1}{q_u} \sum_{v \ne u} |P_{uv}|^2
+= \sum_{\substack{u \in V \\ q_u > 0}} p_u \le k.
+\end{equation}
+In general, Cauchy--Schwarz gives $\sum_{u < v} w_{uv} p_u p_v \le \frac{1}{2}(k^2 - \sum_{u} p_u^2) \le \frac{k^2}{2}(1 - \frac{1}{n})$, proving~\eqref{eq:parametric-upper}. When the support graph $G$ is $K_{r+1}$-free, the Motzkin--Straus theorem~\cite{MotzkinStraus1965} gives $\sum_{u < v} w_{uv} p_u p_v \le \sum_{uv \in E(G)} p_u p_v \le \frac{1}{2}(1 - \frac{1}{r})k^2$, proving the parametric bound of Theorem~\ref{thm:turan-brouwer}(d).
+
+Letting $\gamma = 1$ (resp.\ $\gamma = 1 - \frac{1}{r}$), we have $S_k(L_\Phi) - m \le \frac{\gamma k^2}{2} + \frac{\gamma k^2}{16\beta(2\beta - 1)} + \beta k$ for all $\beta \ge 1$. Whenever $\gamma k \ge 2$, set $x_0 := (\gamma k / 16)^{1/3} \ge \frac{1}{2}$ and $\beta := \frac{1}{2} + x_0 \ge 1$. Since $16\beta(2\beta - 1) = 32 x_0^2 + 16 x_0 > 32 x_0^2 = 2^{7/3}(\gamma k)^{2/3}$, we obtain
+\[
+S_k(L_\Phi) - m < \frac{\gamma k^2}{2} + \frac{\gamma k^2}{2^{7/3}(\gamma k)^{2/3}} + \left(\frac{\gamma^{1/3}k^{1/3}}{2^{4/3}} + \frac{1}{2}\right)k
+= \frac{\gamma k^2}{2} + \frac{3}{2^{7/3}}\,\gamma^{1/3}k^{4/3} + \frac{k}{2}.
+\]
+This yields~\eqref{eq:kr1-free} for all $k \ge 4$ (since $(1 - \frac{1}{r})k \ge \frac{1}{2}k \ge 2$) and~\eqref{eq:clean-all-k} for all $k \ge 2$. At $k = 1, \gamma = 1$, taking $\beta = 1$ gives $S_1(L_\Phi) - m \le \frac{1}{2} + \frac{1}{16} + 1 = \frac{25}{16} < 1 + \frac{3}{2^{7/3}}$, completing the proof of~\eqref{eq:clean-all-k} for all $k \ge 1$.
+
+\smallskip
+\noindent\textbf{Part (b).}
+Fix any $\beta \ge \frac{5}{4}$ and let $\alpha(\beta) = \frac{2\beta - 1}{32\beta^2(\beta - 1)}$. Applying Lemma~\ref{lem:pointwise-shifted} to every pair $u < v$ in~\eqref{eq:decomp} and using $0 \le w_{uv} \le 1$ together with $f_\beta(q_u) = \frac{\beta}{q_u} - \frac{1}{2} > 0$, we obtain
+\begin{align*}
+S_k(L_\Phi) - m
+&\le \sum_{u < v} w_{uv}\, p_u p_v + \alpha(\beta)\sum_{u < v} w_{uv}\, p_u p_v + \sum_{u < v} |P_{uv}|^2\bigl(f_\beta(q_u) + f_\beta(q_v)\bigr) \\
+&\le \frac{k^2}{2} - \frac{1}{2}\sum_{u \in V} p_u^2 + \alpha(\beta)\frac{k^2}{2} + \sum_{\substack{u \in V \\ q_u > 0}} \left(\frac{\beta}{q_u} - \frac{1}{2}\right) p_u q_u.
+\end{align*}
+For every $u \in V$ with $q_u > 0$, we have $\bigl(\frac{\beta}{q_u} - \frac{1}{2}\bigr)p_u q_u = \beta p_u - \frac{1}{2}p_u(1 - p_u) = (\beta - \frac{1}{2})p_u + \frac{1}{2}p_u^2$. Consequently, the $\frac{1}{2}p_u^2$ terms cancel on $\{u : q_u > 0\}$, leaving
+\[
+-\frac{1}{2}\sum_{u \in V} p_u^2 + \sum_{\substack{u \in V \\ q_u > 0}} \left(\frac{\beta}{q_u} - \frac{1}{2}\right) p_u q_u
+= \sum_{\substack{u \in V \\ q_u > 0}} \left(\beta - \frac{1}{2}\right)p_u - \frac{1}{2}\sum_{\substack{u \in V \\ q_u = 0}} p_u^2
+\le \left(\beta - \frac{1}{2}\right)\sum_{u \in V} p_u = \left(\beta - \frac{1}{2}\right)k,
+\]
+since $\beta - \frac{1}{2} > 0 > -\frac{1}{2}$. This establishes~\eqref{eq:shifted-parametric}.
+
+Now assume $k \ge 16$, set $x_1 := (k/16)^{1/3} \ge 1$, and choose $\beta := \frac{1}{4} + x_1 \ge \frac{5}{4}$. Observe the exact polynomial identity
+\[
+64\beta^2(\beta - 1) = (2\beta - 1)(32\beta^2 - 16\beta - 8) - 8 = (2\beta - 1)\bigl(32(\beta - \tfrac{1}{4})^2 - 10\bigr) - 8.
+\]
+Dividing by $2\beta - 1 = 2x_1 - \frac{1}{2} \ge \frac{3}{2}$, we obtain
+\[
+\frac{64\beta^2(\beta - 1)}{2\beta - 1} = 32 x_1^2 - 10 - \frac{8}{2x_1 - \frac{1}{2}} \ge 2^{7/3}k^{2/3} - \frac{46}{3} > 0,
+\]
+since $2^{7/3} \cdot 16^{2/3} = 32 > \frac{46}{3}$. Substituting this into~\eqref{eq:shifted-parametric} yields
+\begin{align*}
+S_k(L_\Phi) - m - \frac{k^2}{2}
+&\le \frac{k^2}{2^{7/3}k^{2/3} - \frac{46}{3}} + \left(\frac{k^{1/3}}{2^{4/3}} - \frac{1}{4}\right)k \\
+&= \frac{k^{4/3}}{2^{7/3}}\left(1 + \frac{46/3}{2^{7/3}k^{2/3} - \frac{46}{3}}\right) + \frac{2k^{4/3}}{2^{7/3}} - \frac{k}{4} \\
+&= \frac{3}{2^{7/3}}\,k^{4/3} - \frac{k}{4} + \frac{46\,k^{4/3}}{3 \cdot 2^{7/3}\bigl(2^{7/3}k^{2/3} - \frac{46}{3}\bigr)},
+\end{align*}
+which is~\eqref{eq:sharp-linear}.
+\end{proof}
+
+%======================================================================
+\section{Asymptotic Sharpness via Taylor's Unitary Two-Graph}\label{sec:lower}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:main-lower}.
+
+\subsection{Taylor's Unitary Regular Two-Graph and Its $2$-Blow-Up}
+A \emph{Seidel matrix} of order $N$ is a real symmetric $N \times N$ matrix with zero diagonal and all off-diagonal entries in $\{-1,+1\}$. A classical construction due to Taylor~\cite{Taylor1977} (see also~\cite[Section~10.3.1]{BrouwerHaemers2012} and~\cite[Chapter~11]{GodsilRoyle2001}) associates to every odd prime power $q$ a regular two-graph on $N = q^3 + 1$ vertices: endow $\F_{q^2}^3$ with the nondegenerate Hermitian form $h(x,y) = x_1 y_3^q + x_2 y_2^q + x_3 y_1^q$, let $\mathcal{U}$ be the set of $N = q^3 + 1$ isotropic $1$-spaces $\langle x \rangle$ ($h(x,x) = 0$) with fixed representatives $v_u$, and set $S^{(0)}_{uw} := \chi(h(v_u, v_w))$ ($u \ne w$) and $S^{(0)}_{uu} := 0$, where $\chi(a) = a^{(q^2-1)/2} \in \{-1,+1\}$ is the quadratic character of $\F_{q^2}^*$. Because $h(v_w,v_u) = h(v_u,v_w)^q$ and $q$ is odd, $S^{(0)}$ is real symmetric. By Taylor's theorem~\cite{Taylor1977}, up to replacing $S^{(0)}$ by $-S^{(0)}$, the Seidel matrix $\tilde{S} \in \{-1,0,+1\}^{N \times N}$ satisfies
+\begin{equation}\label{eq:taylor-minpoly}
+(\tilde{S} - q^2 I_N)(\tilde{S} + q I_N) = 0,
+\end{equation}
+and therefore has exactly two distinct eigenvalues:
+\[
+\Spec(\tilde{S}) = \Bigl\{ (q^2)^{[\,t\,]},\; (-q)^{[\,N - t\,]} \Bigr\}, \qquad t := q^2 - q + 1, \quad N - t = q^3 - q^2 + q,
+\]
+where exponents in brackets denote multiplicities (determined uniquely by $\tr(\tilde{S}) = 0$).
+
+\begin{proposition}\label{prop:taylor-blowup}
+Let $q$ be an odd prime power, $N = q^3 + 1$, $n = 2N = 2(q^3 + 1)$, $t = q^2 - q + 1$, and $k = n - t = 2q^3 - q^2 + q + 1$. Define the real symmetric $n \times n$ matrix
+\begin{equation}\label{eq:A-sigma-q}
+A_{\Sigma_q} := I_N \otimes (J_2 - I_2) + \tilde{S} \otimes J_2,
+\end{equation}
+where $J_2$ is the $2 \times 2$ all-ones matrix. Then $A_{\Sigma_q}$ is the signed adjacency matrix of a real signed complete graph $\Sigma_q = (K_n, \sigma_q)$ whose signed Laplacian $L_{\Sigma_q}(K_n) = (n - 1)I_n - A_{\Sigma_q}$ satisfies~\eqref{eq:taylor-exact}.
+\end{proposition}
+
+\begin{proof}
+Every diagonal entry of $A_{\Sigma_q}$ is $0$, every off-diagonal entry within a $2 \times 2$ diagonal block equals $+1$, and every entry between distinct $2 \times 2$ blocks $(i,j)$ equals $\tilde{S}_{ij} \in \{-1,+1\}$. Thus $A_{\Sigma_q}$ defines a real signed complete graph $\Sigma_q = (K_n, \sigma_q)$ with $m = \binom{n}{2} = \frac{1}{2}n(n-1)$ edges.
+
+Let $\{u_1, \dots, u_N\}$ be an orthonormal eigenbasis of $\tilde{S}$ with eigenvalues $\theta_1, \dots, \theta_N \in \{q^2, -q\}$, and set $e_+ := \frac{1}{\sqrt{2}}(1,1)^T$, $e_- := \frac{1}{\sqrt{2}}(1,-1)^T$. Since $(J_2 - I_2)e_+ = e_+$, $J_2 e_+ = 2e_+$, $(J_2 - I_2)e_- = -e_-$, and $J_2 e_- = 0$, we have
+\[
+A_{\Sigma_q}(u_j \otimes e_+) = (2\theta_j + 1)(u_j \otimes e_+), \qquad A_{\Sigma_q}(u_j \otimes e_-) = -1 \cdot (u_j \otimes e_-),
+\]
+so
+\[
+\Spec(A_{\Sigma_q}) = \Bigl\{ (2q^2 + 1)^{[\,t\,]},\; (-1)^{[\,N\,]},\; (-2q + 1)^{[\,N - t\,]} \Bigr\}.
+\]
+Since $2q^2 + 1 > -1 \ge -2q + 1$, the $t$ smallest eigenvalues of $L_{\Sigma_q}(K_n) = (n - 1)I_n - A_{\Sigma_q}$ all equal $2q^3 - 2q^2$, corresponding to $\mu_1 = \dots = \mu_t = 2q^2 + 1$.
+
+For any signed complete graph $(K_n, \sigma)$ and any $1 \le k \le n$ with $t = n - k$, the trace identity $\tr(L_\sigma) = n(n-1)$ gives
+\begin{align}
+S_k\bigl(L_\sigma(K_n)\bigr) - \binom{n}{2} - \frac{k^2}{2}
+&= \left(n(n-1) - t(n-1) + \sum_{j=1}^t \mu_j(A_\sigma)\right) - \frac{n^2 - n}{2} - \frac{(n - t)^2}{2} \nonumber \\
+&= \sum_{j=1}^t \mu_j(A_\sigma) - \frac{t^2}{2} - \frac{n}{2} + t. \label{eq:Kn-excess-id}
+\end{align}
+Substituting $n = 2q^3 + 2$, $t = q^2 - q + 1$, and $\sum_{j=1}^t \mu_j(A_{\Sigma_q}) = t(2q^2 + 1)$ into~\eqref{eq:Kn-excess-id} yields
+\begin{align*}
+S_k\bigl(L_{\Sigma_q}(K_n)\bigr) - \binom{n}{2} - \frac{k^2}{2}
+&= (q^2 - q + 1)(2q^2 + 1) - \frac{(q^2 - q + 1)^2}{2} - (q^3 + 1) + (q^2 - q + 1) \\
+&= \frac{3}{2}q^4 - 2q^3 + \frac{5}{2}q^2 - q + \frac{1}{2}.
+\end{align*}
+Since $k = 2q^3 - q^2 + q + 1$, inverting gives $q = (k/2)^{1/3} + \frac{1}{6} + O(k^{-1/3})$, whence $q^4 = 2^{-4/3}k^{4/3} + \frac{1}{3}k + O(k^{2/3})$ and $2q^3 = k + O(k^{2/3})$, giving
+\[
+\frac{3}{2}q^4 - 2q^3 + \frac{5}{2}q^2 - q + \frac{1}{2} = \frac{3}{2^{7/3}}\,k^{4/3} - \frac{k}{2} + O(k^{2/3}). \qedhere
+\]
+\end{proof}
+
+\subsection{Extension to All Sufficiently Large $k$}
+\begin{proof}[Proof of Theorem~\ref{thm:main-lower}]
+The identity~\eqref{eq:taylor-exact} is Proposition~\ref{prop:taylor-blowup}. Now let $k$ be any sufficiently large integer, and let $q$ be the smallest odd prime such that $k_0 := 2q^3 - q^2 + q + 1 \ge k$. By the prime gap theorem of Baker, Harman, and Pintz~\cite{BHP2001}, consecutive primes $q' < q$ satisfy $q - q' = O(q^{0.525})$. Setting $N = q^3 + 1$, $n = 2N$, $t = q^2 - q + 1$, and $r := k_0 - k \ge 0$, we have $q = (k/2)^{1/3}(1 + o(1))$ and $r = O(q^{2.525}) = O(k^{0.8417})$. Set $n' := n - r = k + t$. For large $k$, we have $r \le n/2$ and $t \le n/2$.
+
+Let $P_t \in \R^{n \times n}$ be the orthogonal projection onto the $t$-dimensional $(2q^2 + 1)$-eigenspace of $A_{\Sigma_q}$. By~\eqref{eq:taylor-minpoly}, the orthogonal projection $\Pi_t$ onto the $q^2$-eigenspace of $\tilde{S}$ is explicitly $\Pi_t = \frac{\tilde{S} + q I_N}{q^2 + q}$. Since $\tilde{S}$ has zero diagonal, every diagonal entry of $\Pi_t$ is identically $\frac{1}{q + 1} = \frac{t}{N}$. Because $P_t = \Pi_t \otimes (\frac{1}{2} J_2)$, every diagonal entry of $P_t$ is identically
+\begin{equation}\label{eq:Pt-diag}
+(P_t)_{uu} = \frac{t}{2N} = \frac{t}{n} \qquad (\forall u \in V(K_n)).
+\end{equation}
+
+For any $r$-element subset $R \subset V(K_n)$, let $\Sigma_R := \Sigma_q - R$ be the induced signed complete graph on $V \setminus R$ (of order $n' = k + t$), with signed adjacency matrix $A_R$ and Laplacian $L_R = (n' - 1)I_{n'} - A_R$. Let $P_{t,R}$ denote the $n' \times n'$ principal submatrix of $P_t$ on $V \setminus R$. Then $0 \preceq P_{t,R} \preceq I_{n'}$ and $\tr(P_{t,R}) = n' t / n \le t$. Define
+\[
+\alpha := \frac{t - \tr(P_{t,R})}{n' - \tr(P_{t,R})} = \frac{t r}{n'(n - t)} \in [0,1],
+\qquad
+Q_R := P_{t,R} + \alpha (I_{n'} - P_{t,R}).
+\]
+Then $0 \preceq Q_R \preceq I_{n'}$ and $\tr(Q_R) = t$. By Ky Fan's variational principle and $\tr(A_R) = 0$,
+\[
+\sum_{j=1}^t \mu_j(A_R) \ge \tr(Q_R A_R) = (1 - \alpha)\tr(P_{t,R} A_R).
+\]
+Averaging $\tr(P_{t,R} A_R)$ uniformly over all $\binom{n}{r}$ subsets $R \subset V(K_n)$ of size $r$ and using $(A_{\Sigma_q})_{uu} = 0$, each distinct ordered pair $(u,v)$ survives in $V \setminus R$ with probability $\frac{n'(n' - 1)}{n(n - 1)}$, so
+\[
+\E_R\bigl[\tr(P_{t,R} A_R)\bigr] = \frac{n'(n' - 1)}{n(n - 1)}\tr(P_t A_{\Sigma_q}) = \frac{n'(n' - 1)}{n(n - 1)}\, t(2q^2 + 1).
+\]
+Hence there exists an $r$-subset $R$ with $\sum_{j=1}^t \mu_j(A_R) \ge (1 - \alpha)\frac{n'(n' - 1)}{n(n - 1)} t(2q^2 + 1)$. Since $r/n = O(q^{-0.475})$ and $\alpha = O(q^{-1.475})$,~\eqref{eq:Kn-excess-id} yields
+\[
+S_k(L_R) - \binom{n'}{2} - \frac{k^2}{2}
+\ge \bigl(1 - O(q^{-0.475})\bigr)(2q^4) - \frac{1}{2}q^4 - O(q^3)
+= \frac{3}{2^{7/3}}\,k^{4/3} - O(k^{1.175}).
+\]
+Combining~\eqref{eq:all-k-lower} with~\eqref{eq:clean-all-k} and $E_{\R}(k) \le E_{\C}(k)$ establishes~\eqref{eq:exact-limit}.
+\end{proof}
+
+%======================================================================
+\section{$r$-Colorable Graphs, Lorentzian Trace Pinching, and Complete $r$-Partite Sharpness}\label{sec:partite}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:turan-brouwer}(a)--(c).
+
+\subsection{The Lorentzian Off-Diagonal Trace Lemma}
+The key to improving the $k^{4/3}$ constant for arbitrary $r$-colorable graphs from $(1-\frac{1}{r})^{1/3}\copt$ to the exact value $(1-\frac{1}{r})\copt$ is a sharp matrix trace inequality whose scalar shadow is the reverse Cauchy--Schwarz inequality for the Lorentzian bilinear form $Q(x,y) = \sum_{a \ne b} x_a y_b$.
+
+\begin{lemma}[Lorentzian Off-Diagonal Trace Lemma]\label{lem:lorentzian-trace}
+Let $r \ge 2$ be an integer, and let $M_1, \dots, M_r \in \C^{d \times d}$ be Hermitian positive semidefinite matrices satisfying $\sum_{a=1}^r M_a \preceq I_d$. Setting $s_a := \tr(M_a) \ge 0$, we have
+\begin{equation}\label{eq:lorentzian-trace}
+\sum_{\substack{1 \le a, b \le r \\ a \ne b}} \tr(M_a M_b)
+\le \sqrt{\left(1 - \frac{1}{r}\right) \sum_{\substack{1 \le a, b \le r \\ a \ne b}} s_a s_b}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $S := \sum_{a=1}^r M_a$, so $0 \preceq S \preceq I_d$. Choose an orthonormal eigenbasis $\{u_1, \dots, u_d\}$ of $S$ with eigenvalues $\lambda_1, \dots, \lambda_d \in [0,1]$, and define $x_{a,j} := u_j^* M_a u_j \ge 0$ for $1 \le a \le r$, $1 \le j \le d$. Then $\sum_{j=1}^d x_{a,j} = \tr(M_a) = s_a$ and $\sum_{a=1}^r x_{a,j} = u_j^* S u_j = \lambda_j \in [0,1]$.
+
+For each $a$, expanding $\tr(M_a^2) = \sum_{j,\ell=1}^d |u_j^* M_a u_\ell|^2 \ge \sum_{j=1}^d x_{a,j}^2$ yields
+\begin{equation}\label{eq:diag-reduction}
+\sum_{a \ne b} \tr(M_a M_b)
+= \tr(S^2) - \sum_{a=1}^r \tr(M_a^2)
+\le \sum_{j=1}^d \left(\lambda_j^2 - \sum_{a=1}^r x_{a,j}^2\right)
+= \sum_{j=1}^d Q\bigl(x^{(j)}, x^{(j)}\bigr),
+\end{equation}
+where $x^{(j)} := (x_{1,j}, \dots, x_{r,j})^T \in \R_{\ge 0}^r$ and $Q(x,y) := \sum_{a \ne b} x_a y_b = (\sum_a x_a)(\sum_b y_b) - \sum_a x_a y_a$.
+
+We next claim that $Q$ satisfies the reverse Cauchy--Schwarz inequality
+\begin{equation}\label{eq:reverse-cs}
+Q(x,y) \ge \sqrt{Q(x,x)\,Q(y,y)} \qquad (\forall x, y \in \R_{\ge 0}^r).
+\end{equation}
+Indeed, write $X := \sum_{a=1}^r x_a \ge 0$, $Y := \sum_{a=1}^r y_a \ge 0$, and decompose orthogonally $x = \frac{X}{r}\mathbf{1} + x_\perp$, $y = \frac{Y}{r}\mathbf{1} + y_\perp$ with $x_\perp, y_\perp \perp \mathbf{1}$. Then
+\[
+Q(x,x) = X^2 - \|x\|_2^2 = \frac{r-1}{r}X^2 - \|x_\perp\|_2^2 \ge 0,
+\qquad
+Q(y,y) = \frac{r-1}{r}Y^2 - \|y_\perp\|_2^2 \ge 0,
+\]
+where nonnegativity follows from $x,y \in \R_{\ge 0}^r$. Setting $A := \sqrt{\frac{r-1}{r}}X \ge B := \|x_\perp\|_2 \ge 0$ and $C := \sqrt{\frac{r-1}{r}}Y \ge D := \|y_\perp\|_2 \ge 0$, Cauchy--Schwarz gives $Q(x,y) = \frac{r-1}{r}XY - \langle x_\perp, y_\perp \rangle \ge AC - BD \ge 0$. Since $(AC - BD)^2 - (A^2 - B^2)(C^2 - D^2) = (AD - BC)^2 \ge 0$, we deduce $Q(x,y) \ge \sqrt{(A^2 - B^2)(C^2 - D^2)} = \sqrt{Q(x,x)\,Q(y,y)}$, proving~\eqref{eq:reverse-cs}.
+
+Now set $w_j := Q(x^{(j)}, x^{(j)}) \ge 0$. Since $\lambda_j \in [0,1]$, we have $w_j = \frac{r-1}{r}\lambda_j^2 - \|x_\perp^{(j)}\|_2^2 \le 1 - \frac{1}{r}$ for every $j = 1, \dots, d$, and hence $w_j = \sqrt{w_j}\cdot\sqrt{w_j} \le \sqrt{1 - \frac{1}{r}}\,\sqrt{w_j}$. On the other hand, since $s := (s_1, \dots, s_r)^T = \sum_{j=1}^d x^{(j)}$, bilinearity of $Q$ and~\eqref{eq:reverse-cs} yield
+\[
+\sum_{a \ne b} s_a s_b = Q(s, s) = \sum_{j,\ell=1}^d Q\bigl(x^{(j)}, x^{(\ell)}\bigr)
+\ge \sum_{j,\ell=1}^d \sqrt{w_j w_\ell} = \left(\sum_{j=1}^d \sqrt{w_j}\right)^2.
+\]
+Combining this with~\eqref{eq:diag-reduction} gives
+\[
+\sum_{a \ne b} \tr(M_a M_b) \le \sum_{j=1}^d w_j \le \sqrt{1 - \frac{1}{r}} \sum_{j=1}^d \sqrt{w_j} \le \sqrt{\left(1 - \frac{1}{r}\right)\sum_{a \ne b} s_a s_b}. \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of the Universal $r$-Colorable Upper Bound}
+\begin{proof}[Proof of Theorem~\ref{thm:turan-brouwer}(a)]
+Let $V = V_1 \sqcup \dots \sqcup V_r$ be a proper $r$-coloring of the support graph $G$ of $\Phi = (G, w, \varphi)$, let $P$ be an optimal rank-$k$ orthogonal projection for $S_k(L_\Phi)$, and set $Q := I_n - P$, $p_u := P_{uu}$, $q_u := Q_{uu} = 1 - p_u$. Fix $\tau := k^{-1/6}$; since $k \ge 64$, we have $\tau \in (0, \frac{1}{2}]$.
+
+Partition $V = H \sqcup L$, where $H := \{u \in V : q_u < \tau\}$ and $L := \{u \in V : q_u \ge \tau\}$. Set $H_a := H \cap V_a$, $h_a := |H_a|$, $s_a := \sum_{u \in H_a} q_u$, $k_a := \sum_{u \in H_a} p_u = h_a - s_a$, and $k_{L,a} := \sum_{u \in L \cap V_a} p_u$. Notice that $|H| = \sum_{a=1}^r h_a \le \frac{1}{1 - \tau}\sum_{u \in H} p_u \le \frac{k}{1 - \tau}$. Let $E_{\mathrm{rem}} := E(G) \setminus E(H,H)$ be the set of edges with at least one endpoint in $L$. We split
+\[
+S_k(L_\Phi) - m \le \sum_{uv \in E(H,H)} w_{uv}\bigl(p_u + p_v - 1 + 2|P_{uv}|\bigr)
++ \sum_{uv \in E_{\mathrm{rem}}} w_{uv}\bigl(p_u p_v + 2|P_{uv}| - q_u q_v\bigr).
+\]
+
+\smallskip
+\noindent\emph{Step 1: Edges inside $H$.}
+Define the missing inter-part weight $M := \sum_{a < b} h_a h_b - \sum_{uv \in E(H,H)} w_{uv} \ge 0$, and for each $u \in H_a$ let $\bar{d}_H(u) := \sum_{b \ne a}\sum_{v \in H_b}(1 - w_{uv}) \ge 0$, so that $\sum_{u \in H} \bar{d}_H(u) = 2M$. Since $p_u + p_v - 1 = 1 - q_u - q_v$, we have
+\begin{align*}
+\sum_{uv \in E(H,H)} w_{uv}(p_u + p_v - 1)
+&= \left(\sum_{a < b} h_a h_b - M\right) - \sum_{a=1}^r (|H| - h_a)s_a + \sum_{u \in H} \bar{d}_H(u) q_u.
+\end{align*}
+Because $q_u < \tau \le \frac{1}{2}$ on $H$, we have $-M + \sum_{u \in H}\bar{d}_H(u) q_u \le -(1 - 2\tau)M \le 0$. Substituting $h_a = k_a + s_a$ and $|H| = k_H + s_H$ (where $k_H = \sum_a k_a$, $s_H = \sum_a s_a$), the cross terms $k_H s_H$ and $\sum_a k_a s_a$ cancel identically:
+\begin{align*}
+\sum_{a < b} h_a h_b - \sum_{a=1}^r (|H| - h_a)s_a
+&= \frac{1}{2}\left((k_H + s_H)^2 - \sum_{a=1}^r (k_a + s_a)^2\right) - \left((k_H + s_H)s_H - \sum_{a=1}^r (k_a + s_a)s_a\right) \\
+&= \frac{1}{2}\left(k_H^2 - \sum_{a=1}^r k_a^2\right) - \frac{1}{2}\left(s_H^2 - \sum_{a=1}^r s_a^2\right)
+= \sum_{a < b} k_a k_b - \frac{1}{2}W,
+\end{align*}
+where $W := \sum_{a \ne b} s_a s_b \ge 0$. Thus
+\begin{equation}\label{eq:HH-diag}
+\sum_{uv \in E(H,H)} w_{uv}(p_u + p_v - 1) \le \sum_{a < b} k_a k_b - \frac{1}{2}W.
+\end{equation}
+
+For the off-diagonal sum on $E(H,H)$, note that $P_{uv} = -Q_{uv}$ for $u \ne v$. The principal submatrix $Q_{HH}$ satisfies $0 \preceq Q_{HH} \preceq I_{|H|}$. Writing $U := Q_{HH}^{1/2}$ partitioned by rows into blocks $U_1, \dots, U_r$ according to $H = H_1 \sqcup \dots \sqcup H_r$, the matrices $M_a := U_a^* U_a \succeq 0$ satisfy $\sum_{a=1}^r M_a = U^* U = Q_{HH} \preceq I_{|H|}$, $\tr(M_a) = \tr(Q_{H_a H_a}) = s_a$, and $\|(Q_{HH})_{ab}\|_F^2 = \tr(M_a M_b)$ for $a \ne b$. Applying Lemma~\ref{lem:lorentzian-trace} gives
+\[
+\sum_{uv \in E(H,H)} w_{uv}|P_{uv}|^2 \le \sum_{a < b}\|(Q_{HH})_{ab}\|_F^2 = \frac{1}{2}\sum_{a \ne b}\tr(M_a M_b) \le \frac{1}{2}\sqrt{\left(1 - \frac{1}{r}\right)W}.
+\]
+Since $\sum_{uv \in E(H,H)} w_{uv} \le \sum_{a < b} h_a h_b \le \frac{1}{2}(1 - \frac{1}{r})|H|^2$, Cauchy--Schwarz yields
+\[
+2\sum_{uv \in E(H,H)} w_{uv}|P_{uv}|
+\le 2\sqrt{\frac{1}{2}\left(1 - \frac{1}{r}\right)|H|^2 \cdot \frac{1}{2}\sqrt{\left(1 - \frac{1}{r}\right)W}}
+= \left(1 - \frac{1}{r}\right)^{3/4}|H|\,W^{1/4}.
+\]
+Setting $A := (1 - \frac{1}{r})^{3/4}|H|$ and $u := W^{1/4} \ge 0$, the four-term AM--GM inequality gives $A u - \frac{1}{2}u^4 \le \frac{3}{2^{7/3}} A^{4/3} = (1 - \frac{1}{r})\frac{3}{2^{7/3}}|H|^{4/3}$. Combining with~\eqref{eq:HH-diag}, we obtain
+\begin{equation}\label{eq:HH-total}
+\sum_{uv \in E(H,H)} w_{uv}\bigl(p_u + p_v - 1 + 2|P_{uv}|\bigr)
+\le \sum_{a < b} k_a k_b + \left(1 - \frac{1}{r}\right)\frac{3}{2^{7/3}}\,|H|^{4/3}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2: Remaining edges $E_{\mathrm{rem}}$ and combination.}
+First, since $G$ is $r$-colorable with color classes $V_a = H_a \sqcup (L \cap V_a)$,
+\[
+\sum_{a < b} k_a k_b + \sum_{uv \in E_{\mathrm{rem}}} w_{uv} p_u p_v
+\le \sum_{a < b} (k_a + k_{L,a})(k_b + k_{L,b})
+\le \frac{1}{2}\left(1 - \frac{1}{r}\right)\left(\sum_{a=1}^r (k_a + k_{L,a})\right)^2
+= \left(1 - \frac{1}{r}\right)\frac{k^2}{2}.
+\]
+Second, for every $u \in H$ and $v \in L$ (so $q_v \ge \tau$), AM--GM gives $2|P_{uv}| - q_u q_v \le \frac{|P_{uv}|^2}{q_u q_v} \le \frac{|P_{uv}|^2}{\tau q_u}$ (with $0/0 := 0$ when $q_u = 0$), and for every $u, v \in L$ (so $q_u, q_v \ge \tau$), $2|P_{uv}| - q_u q_v \le \frac{|P_{uv}|^2}{2\tau}(\frac{1}{q_u} + \frac{1}{q_v})$. Using $0 \le w_{uv} \le 1$ and~\eqref{eq:proj-row},
+\begin{align*}
+\sum_{uv \in E_{\mathrm{rem}}} w_{uv}\bigl(2|P_{uv}| - q_u q_v\bigr)
+&\le \frac{1}{\tau}\sum_{\substack{u \in H \\ q_u > 0}} \frac{1}{q_u}\sum_{v \in L}|P_{uv}|^2
+   + \frac{1}{2\tau}\sum_{v \in L}\frac{1}{q_v}\sum_{w \in L \setminus \{v\}}|P_{vw}|^2 \\
+&\le \frac{1}{\tau}\sum_{u \in H} p_u + \frac{1}{2\tau}\sum_{v \in L} p_v \le \frac{k}{\tau}.
+\end{align*}
+Combining this with~\eqref{eq:HH-total} and $|H| \le \frac{k}{1 - \tau}$ gives
+\[
+S_k(L_\Phi) - m \le \left(1 - \frac{1}{r}\right)\frac{k^2}{2} + \left(1 - \frac{1}{r}\right)\frac{3}{2^{7/3}}\,\frac{k^{4/3}}{(1 - \tau)^{4/3}} + \frac{k}{\tau}.
+\]
+Finally, since $\tau \mapsto (1 - \tau)^{-4/3}$ is convex on $[0, \frac{1}{2}]$, it is bounded above by the secant line $1 + 2(2^{4/3} - 1)\tau < 1 + 4\tau$. Substituting $\tau = k^{-1/6} \in (0, \frac{1}{2}]$ yields~\eqref{eq:r-colorable-upper}.
+\end{proof}
+
+\subsection{Asymptotic Sharpness for All $r \ge 2$ and Explicit Bipartite Construction}
+\begin{proof}[Proof of Theorem~\ref{thm:turan-brouwer}(b)]
+Fix $r \ge 2$ and let $k$ be sufficiently large. Let $q$ be the smallest odd prime such that $k_0 := 2q^3 - q^2 + q + 1 \ge k + r$, and set $N = q^3 + 1$, $n = 2N$, $t = q^2 - q + 1$. By Baker, Harman, and Pintz~\cite{BHP2001}, $k_0 - k = O(q^{2.525})$. Set $N' := \lceil (k + t)/r \rceil$, $n' := r N'$, and $t' := n' - k$. Then $t \le t' \le t + r - 1$, $n' \le k + t + r - 1 < k_0 + t = n$, and $n - n' \le k_0 - k = O(q^{2.525})$.
+
+Consider the Taylor $2$-blow-up $\Sigma_q = (K_n, \sigma_q)$ of Proposition~\ref{prop:taylor-blowup}, with projection $P_t$ onto its $t$-dimensional $(2q^2 + 1)$-eigenspace satisfying $(P_t)_{uu} = t/n$ for all $u$. Choose a uniformly random $r$-tuple $(V_1, \dots, V_r)$ of pairwise disjoint subsets of $V(K_n)$, each of size $N'$, and set $U := V_1 \sqcup \dots \sqcup V_r$ ($|U| = n'$). Let $A_{\mathrm{part}}$ be the $n' \times n'$ matrix obtained from $(A_{\Sigma_q})_{U,U}$ by zeroing out all intra-part entries ($u, v \in V_a$); thus $A_{\mathrm{part}}$ defines a real signing $\sigma$ of $T(n', r)$ with $m' = \frac{1}{2}(1 - \frac{1}{r})(n')^2$ edges and regular degree $d' = (1 - \frac{1}{r})n'$.
+
+Let $P_{t,U}$ be the $n' \times n'$ principal submatrix of $P_t$ on $U$. Then $0 \preceq P_{t,U} \preceq I_{n'}$ and $\tr(P_{t,U}) = n' t / n < t \le t' < n'$. Setting
+\[
+\alpha := \frac{t' - \tr(P_{t,U})}{n' - \tr(P_{t,U})} \in (0, 1),
+\qquad
+Q_U := P_{t,U} + \alpha(I_{n'} - P_{t,U}),
+\]
+we have $0 \preceq Q_U \preceq I_{n'}$, $\tr(Q_U) = t'$, and $\alpha = O(q^{-1.475})$. Since $\tr(A_{\mathrm{part}}) = 0$, Ky Fan's principle gives $\sum_{j=1}^{t'} \mu_j(A_{\mathrm{part}}) \ge (1 - \alpha)\tr(P_{t,U} A_{\mathrm{part}})$. By symmetry of the uniform random tuple $(V_1, \dots, V_r)$, every ordered pair $(u,v)$ of distinct vertices in $K_n$ lies in $V_a \times V_b$ for some $a \ne b$ with probability $\frac{r(r-1)(N')^2}{n(n-1)} = (1 - \frac{1}{r})\frac{(n')^2}{n(n-1)}$. Hence
+\[
+\E\bigl[\tr(P_{t,U} A_{\mathrm{part}})\bigr]
+= \left(1 - \frac{1}{r}\right)\frac{(n')^2}{n(n-1)}\tr(P_t A_{\Sigma_q})
+= \left(1 - \frac{1}{r}\right)\frac{(n')^2}{n(n-1)}\,t(2q^2 + 1).
+\]
+Therefore there exists a realization $A_{\mathrm{part}}$ such that
+\[
+\sum_{j=1}^{t'} \mu_j(A_{\mathrm{part}})
+\ge (1 - \alpha)\left(1 - \frac{1}{r}\right)\frac{(n')^2}{n(n-1)}\,t(2q^2 + 1)
+= \left(1 - \frac{1}{r}\right)\bigl(2q^4 - O(q^{3.525})\bigr).
+\]
+Since $S_k(L_\sigma(T(n',r))) = 2m' - t' d' + \sum_{j=1}^{t'}\mu_j(A_{\mathrm{part}})$ and $n' - t' = k$, we obtain
+\begin{align*}
+S_k\bigl(L_\sigma(T(n',r))\bigr) - m' - \left(1 - \frac{1}{r}\right)\frac{k^2}{2}
+&= \sum_{j=1}^{t'} \mu_j(A_{\mathrm{part}}) - \frac{1}{2}\left(1 - \frac{1}{r}\right)(t')^2 \\
+&\ge \left(1 - \frac{1}{r}\right)\frac{3}{2^{7/3}}\,k^{4/3} - O(k^{1.175}),
+\end{align*}
+which proves~\eqref{eq:r-partite-lower}. Together with Theorem~\ref{thm:turan-brouwer}(a) and $E_{\R}^{(r)}(k) \le E_{\C}^{(r)}(k)$, this yields~\eqref{eq:r-colorable-limit}.
+
+\smallskip
+\noindent\emph{Explicit $O(k)$-error construction for $r = 2$.}
+Let $k$ be sufficiently large and set $t_* := (k/2)^{2/3}$. By the prime gap theorem in arithmetic progressions (Huxley and Iwaniec~\cite{HuxleyIwaniec1975}, which yields a prime $p \equiv 3 \pmod{4}$ in every interval $[x, x + x^{3/5}]$ for sufficiently large $x$), there exists a prime $p \equiv 3 \pmod{4}$ such that $t := p + 1$ satisfies $|t - t_*| \le t_*^{3/5}$. By the Paley construction~\cite{Paley1933}, there exists a real $t \times t$ Hadamard matrix $H_t \in \{-1,+1\}^{t \times t}$ satisfying $H_t^T H_t = t I_t$.
+
+Set $N := \lfloor (k + t)/2 \rfloor$ and $s := k - (2N - t) \in \{0, 1\}$, so $k = 2N - (t - s)$ and $N = \frac{k + t}{2} + O(1)$. Write $N = t d + \rho$ with $d = \lfloor N/t \rfloor$ and $0 \le \rho < t$. Partition $\{1, \dots, N\}$ into $t$ blocks $I_1, \dots, I_t$ of sizes $d_1, \dots, d_t \in \{d, d+1\}$, and define the unbalanced blow-up $B \in \{-1,+1\}^{N \times N}$ by $B_{uv} := (H_t)_{ab}$ for $u \in I_a, v \in I_b$. Let $\Sigma = (K_{N,N}, \sigma)$ have adjacency matrix $A_\Sigma = \begin{pmatrix} 0 & B \\ B^T & 0 \end{pmatrix}$ and Laplacian $L_\Sigma = N I_{2N} - A_\Sigma$, whose eigenvalues are $N \pm \sigma_j(B)$ ($1 \le j \le N$).
+
+Writing $W_{ua} = d_a^{-1/2}\mathbf{1}_{u \in I_a}$ and $D = \diag(\sqrt{d_1}, \dots, \sqrt{d_t})$, we have $B = W(D H_t D)W^T$, so the $t$ nonzero singular values of $B$ are those of $M := D H_t D$. Since $D^2 \succeq d I_t$, we have
+\[
+M^T M = D H_t^T D^2 H_t D \succeq d\, D(H_t^T H_t)D = d t\, D^2 \succeq d^2 t\, I_t,
+\]
+whence $\sigma_j(B) \ge d\sqrt{t}$ for all $1 \le j \le t$. Since $2N - k = t - s \le t$,
+\begin{align*}
+S_k(L_\Sigma) - N^2 - \frac{k^2}{4}
+&= \sum_{j=1}^{t-s} \sigma_j(B) - \frac{(t - s)^2}{4}
+\ge (t - s) d \sqrt{t} - \frac{t^2}{4}.
+\end{align*}
+Because $d > \frac{N}{t} - 1$ and $s \in \{0,1\}$, we have $(t - s)d\sqrt{t} \ge N\sqrt{t} - \frac{N}{\sqrt{t}} - t^{3/2} = N\sqrt{t} - O(k)$. The smooth concave function $f(u) := \frac{k}{2}\sqrt{u} - \frac{u^2}{4}$ satisfies $f'(t_*) = 0$, $f(t_*) = \frac{3}{2^{10/3}}k^{4/3}$, and $f''(u) = -\Theta(1)$ on $[\frac{1}{2}t_*, 2t_*]$, so Taylor's theorem gives $N\sqrt{t} - \frac{t^2}{4} \ge f(t_*) - O((t - t_*)^2) - O(k^{1/3}) = \frac{3}{2^{10/3}}k^{4/3} - O(k^{4/5})$, yielding $S_k(L_\Sigma) \ge N^2 + \frac{1}{4}k^2 + \frac{3}{2^{10/3}}k^{4/3} - O(k)$.
+\end{proof}
+
+\subsection{Hermitian $r$-Partite Pinching and Sharper $O(k)$ Bound on $T(n,r)$}
+We next establish a self-contained Hermitian $r$-partite positive square-energy bound, generalizing the real graph-theoretic pinching inequality of Ando and Lin~\cite{AndoLin2015} to arbitrary $r$-partite Hermitian matrices, and use it to prove Theorem~\ref{thm:turan-brouwer}(c).
+
+\begin{lemma}[Hermitian $r$-Partite Positive Square-Energy Bound]\label{lem:hermitian-pinching}
+Let $M \in \C^{n \times n}$ be a Hermitian matrix partitioned into $r \times r$ blocks ($r \ge 2$) whose diagonal blocks are all zero: $M_{aa} = 0$ for $a = 1, \dots, r$. Write $M = M_+ - M_-$ with $M_+, M_- \succeq 0$ and $M_+ M_- = 0$. Then
+\[
+\|M_+\|_F^2 \le \left(1 - \frac{1}{r}\right)\|M\|_F^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $M \ne 0$. Let $\mathcal{C}(X) := \diag(X_{11}, \dots, X_{rr})$ be the block-diagonal pinching. Since $\mathcal{C}(M) = 0$, we have $\mathcal{C}(M_+) = \mathcal{C}(M_-) =: C \succeq 0$ with $C \ne 0$. Writing $X = B^* B$ with block columns $B = (B_1, \dots, B_r)$, Cauchy--Schwarz gives $v^* X v = \|\sum_{a=1}^r B_a v_a\|_2^2 \le r\sum_{a=1}^r \|B_a v_a\|_2^2 = r\,v^*\mathcal{C}(X)v$ for every $X \succeq 0$. Applying $M_+ \preceq r C$ and taking inner product with $M_+ \succeq 0$ yields
+\begin{equation}\label{eq:pinch-upper}
+\|M_+\|_F^2 = \tr(M_+^2) \le r\,\tr(M_+ C) = r\|C\|_F^2.
+\end{equation}
+Decompose $M_+ = C + X_{\mathrm{off}}$ and $M_- = C + Y_{\mathrm{off}}$ into block-diagonal and off-block-diagonal parts. Then $\|M_+\|_F^2 = \|C\|_F^2 + \|X_{\mathrm{off}}\|_F^2$ and $\|M_-\|_F^2 = \|C\|_F^2 + \|Y_{\mathrm{off}}\|_F^2$. By~\eqref{eq:pinch-upper}, $\|X_{\mathrm{off}}\|_F^2 \le (r - 1)\|C\|_F^2$. From $0 = \tr(M_+ M_-) = \|C\|_F^2 + \tr(X_{\mathrm{off}} Y_{\mathrm{off}})$ and Cauchy--Schwarz,
+\[
+\|C\|_F^4 = \bigl|\tr(X_{\mathrm{off}} Y_{\mathrm{off}})\bigr|^2 \le \|X_{\mathrm{off}}\|_F^2 \|Y_{\mathrm{off}}\|_F^2 \le (r - 1)\|C\|_F^2 \|Y_{\mathrm{off}}\|_F^2,
+\]
+so $\|Y_{\mathrm{off}}\|_F^2 \ge \frac{1}{r - 1}\|C\|_F^2$ and $\|M_-\|_F^2 \ge \frac{r}{r - 1}\|C\|_F^2$. Combining with~\eqref{eq:pinch-upper} gives $\|M_+\|_F^2 \le (r - 1)\|M_-\|_F^2$, i.e., $\|M_+\|_F^2 \le \frac{r - 1}{r}\|M\|_F^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:turan-brouwer}(c)]
+Let $G = T(n,r)$ ($r \mid n$), so $G$ is $d$-regular with $d = (1 - \frac{1}{r})n$ and $m = \frac{1}{2}(1 - \frac{1}{r})n^2$. Let $L_\Phi = d I_n - A_\Phi$, let $\mu_1 \ge \dots \ge \mu_n$ be the eigenvalues of $A_\Phi$, and set $t := n - k \ge 0$. Letting $s \in \{0, \dots, t\}$ be the number of nonnegative eigenvalues among $\mu_1, \dots, \mu_t$, Cauchy--Schwarz and Lemma~\ref{lem:hermitian-pinching} (with $\|A_\Phi\|_F^2 \le 2m = (1 - \frac{1}{r})n^2$) give
+\[
+\sum_{j=1}^t \mu_j \le \sum_{j=1}^s \mu_j \le \sqrt{t\,\|(A_\Phi)_+\|_F^2} \le \left(1 - \frac{1}{r}\right)n\sqrt{t}.
+\]
+Substituting $n = k + t$ into $S_k(L_\Phi) = 2m - td + \sum_{j=1}^t \mu_j$ yields
+\begin{equation}\label{eq:turan-u}
+S_k(L_\Phi) - m - \left(1 - \frac{1}{r}\right)\frac{k^2}{2}
+= \sum_{j=1}^t \mu_j - \frac{1}{2}\left(1 - \frac{1}{r}\right)t^2
+\le \left(1 - \frac{1}{r}\right)\left((k + t)\sqrt{t} - \frac{t^2}{2}\right).
+\end{equation}
+For $k \ge 2$, set $u_0 := (k/2)^{1/3} \ge 1$, $u := \sqrt{t} \ge 0$, and $v := u - \frac{1}{2}$. Direct expansion cancels $v^3$:
+\[
+(k + t)\sqrt{t} - \frac{t^2}{2} = 2u_0^3 v - \frac{1}{2}v^4 + u_0^3 + \frac{3}{4}v^2 + \frac{1}{2}v + \frac{3}{32}.
+\]
+Using $(v^2 + \frac{1}{2}) - (\frac{3}{4}v^2 + \frac{1}{2}v + \frac{3}{32}) = \frac{1}{4}(v - 1)^2 + \frac{5}{32} > 0$ and $v^2 \le \frac{1}{4u_0^2}v^4 + u_0^2$, we set $c := 1 - \frac{1}{2u_0^2} \in [\frac{1}{2}, 1)$ and obtain
+\[
+(k + t)\sqrt{t} - \frac{t^2}{2} \le \left(2u_0^3 v - \frac{c}{2}v^4\right) + u_0^3 + u_0^2 + \frac{1}{2}.
+\]
+By four-term AM--GM, $2u_0^3 v - \frac{c}{2}v^4 \le \frac{3}{2 c^{1/3}}u_0^4$. By convexity of $x \mapsto (1 - x)^{-1/3}$ on $[0, \frac{1}{2}]$, $(1 - x)^{-1/3} \le 1 + 2(2^{1/3} - 1)x \le 1 + x$, so $\frac{3}{2c^{1/3}}u_0^4 \le \frac{3}{2}u_0^4 + \frac{3}{4}u_0^2$. Hence
+\[
+(k + t)\sqrt{t} - \frac{t^2}{2} \le \frac{3}{2}u_0^4 + u_0^3 + \frac{7}{4}u_0^2 + \frac{1}{2}
+= \frac{3}{2^{7/3}}\,k^{4/3} + \frac{k}{2} + \frac{7}{2^{8/3}}\,k^{2/3} + \frac{1}{2},
+\]
+which combined with~\eqref{eq:turan-u} proves~\eqref{eq:turan-sharp-upper}.
+\end{proof}
+
+%======================================================================
+\section{Complete-Graph Extremals and the Small-$k$ Dichotomy}\label{sec:smallk}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:small-k}]
+\textbf{(a)} Let $(K_n, \varphi)$ be a complex unit-gain complete graph, so $L_\varphi(K_n) = (n-1)I_n - A_\varphi$. Let $\mu_1 \ge \mu_2 \ge \dots \ge \mu_n$ denote the eigenvalues of $-A_\varphi$, so $\sum_{i=1}^n \mu_i = 0$ and $\sum_{i=1}^n \mu_i^2 = n(n-1)$. Setting $X := \sum_{i=1}^k \mu_i$, Cauchy--Schwarz applied to the first $k$ and last $n - k$ eigenvalues gives
+\[
+n(n-1) = \sum_{i=1}^k \mu_i^2 + \sum_{i=k+1}^n \mu_i^2 \ge \frac{X^2}{k} + \frac{(-X)^2}{n-k} = \frac{n}{k(n-k)}\,X^2,
+\]
+so $X \le \sqrt{(n-1)k(n-k)}$ and $S_k(L_\varphi(K_n)) = k(n-1) + X \le k(n-1) + \sqrt{(n-1)k(n-k)}$.
+
+Equality holds (with $X \ge 0$) if and only if $\mu_1 = \dots = \mu_k = \sqrt{(n-1)(n-k)/k}$ and $\mu_{k+1} = \dots = \mu_n = -\sqrt{(n-1)k/(n-k)}$. The orthogonal projection $P$ onto the top $k$-dimensional eigenspace of $L_\varphi(K_n)$ is then $P = \frac{k}{n}I_n - \sqrt{\frac{k(n-k)}{n^2(n-1)}} A_\varphi$. Factoring $P = U U^*$ ($U \in \C^{n \times k}$, $U^* U = I_k$), the rows of $\sqrt{n/k}\,U$ form an equiangular tight frame of $n$ unit vectors in $\C^k$; conversely, any such ETF yields a unit-gain matrix $A_\varphi$ attaining~\eqref{eq:Kn-exact}.
+
+\smallskip
+\noindent\textbf{(b)} For any unweighted Hermitian contraction-gain graph $\Phi = (G, \varphi)$ and any unit vector $x \in \C^n$,
+\[
+x^* L_\Phi x = \sum_{uv \in E(G)} \bigl(|x_u|^2 + |x_v|^2 - 2\Re(\varphi(u,v)\overline{x_u}x_v)\bigr)
+\le \sum_{uv \in E(G)} (|x_u| + |x_v|)^2 = |x|^T Q(G) |x|,
+\]
+so $S_1(L_\Phi) = \lambda_1(L_\Phi) \le \lambda_1(Q(G)) \le \max_{uv \in E}(d_u + d_v) \le m + 1$.
+
+\smallskip
+\noindent\textbf{(c)} Consider $G = K_4$ ($m = 6$, $m + \binom{3}{2} = 9$). For complex unit gains,~\eqref{eq:Kn-exact} gives $S_2(L_\varphi(K_4)) \le 6 + 2\sqrt{3}$, attained by the $4 \times 4$ Hermitian conference matrix
+\[
+A_{\varphi_\star} = \begin{pmatrix}
+0 & 1 & 1 & 1 \\
+1 & 0 & i & -i \\
+1 & -i & 0 & i \\
+1 & i & -i & 0
+\end{pmatrix},
+\]
+which satisfies $A_{\varphi_\star}^2 = 3 I_4$ and $\tr(A_{\varphi_\star}) = 0$, giving $\Spec(L_{\varphi_\star}(K_4)) = \{(3+\sqrt{3})^{[2]}, (3-\sqrt{3})^{[2]}\}$ and $S_2(L_{\varphi_\star}(K_4)) = 6 + 2\sqrt{3} \approx 9.4641 > 9$.
+
+For real signings $\sigma \in \{-1,+1\}^{E(K_4)}$, switching fixes the three edges incident to vertex $1$ to $+1$, leaving four cases according to the number of negative edges in the triangle $\{2,3,4\}$:
+\begin{itemize}[leftmargin=2em]
+\item $0$ negative edges ($L(K_4)$): $\Spec = \{4,4,4,0\}$, $S_2 = 8$.
+\item $3$ negative edges (switching-equivalent to $Q(K_4)$): $\Spec = \{6,2,2,2\}$, $S_2 = 8$.
+\item $1$ negative edge, say $(3,4)$: $A_\sigma$ has eigenvalues $-1$ on $(1,-1,0,0)^T$, $+1$ on $(0,0,1,-1)^T$, and $\pm\sqrt{5}$ on $\operatorname{span}\{(1,1,0,0)^T, (0,0,1,1)^T\}$, giving $\Spec(L_\sigma) = \{3+\sqrt{5}, 4, 2, 3-\sqrt{5}\}$ and $S_2 = 7 + \sqrt{5} \approx 9.2361 > 9$.
+\item $2$ negative edges, say $(2,3),(2,4)$: switching at vertex $2$ leaves only the single negative edge $(1,2)$, so this is switching-equivalent to the $1$-negative-edge case, again giving $S_2 = 7 + \sqrt{5}$.
+\end{itemize}
+Thus $\max_{\sigma} S_2(L_\sigma(K_4)) = 7 + \sqrt{5} < 6 + 2\sqrt{3} = \max_{\varphi} S_2(L_\varphi(K_4))$.
+
+At $k = 3$ on $K_6$ ($m = 15$, $m + \binom{4}{2} = 21$), the $6 \times 6$ icosahedral real symmetric conference matrix $C_6$ satisfies $C_6^2 = 5I_6$ and $\tr(C_6) = 0$, so $L_\sigma(K_6) = 5I_6 - C_6$ attains~\eqref{eq:Kn-exact} with $S_3(L_\sigma(K_6)) = 15 + 3\sqrt{5} \approx 21.7082 > 21$.
+\end{proof}
+
+\begin{remark}\label{rem:etf-third-order}
+Evaluating the right-hand side of~\eqref{eq:Kn-exact} at $n = k + t$ with $t = (k/2)^{2/3} + O(k^{1/3})$ gives
+\begin{align*}
+k(k + t - 1) + \sqrt{(k + t - 1)kt} - \binom{k + t}{2} - \frac{k^2}{2}
+&= \sqrt{(k + t - 1)kt} - \frac{t^2}{2} - \frac{k}{2} + \frac{t}{2} \\
+&= \left(k\sqrt{t} + \frac{t^{3/2}}{2}\right) - \frac{t^2}{2} - \frac{k}{2} + O(k^{2/3}) \\
+&= \frac{3}{2^{7/3}}\,k^{4/3} - \frac{k}{4} + O(k^{2/3}).
+\end{align*}
+Thus the linear term $-\frac{1}{4}k$ in Theorem~\ref{thm:main-upper}(b) matches the ideal ETF expansion to third order. In contrast, the Taylor $2$-blow-up of Proposition~\ref{prop:taylor-blowup} loses an additional $-\frac{1}{4}k$ due to the variance between its two lower eigenvalue clusters $(-1)^{[N]}$ and $(-2q+1)^{[N-t]}$.
+\end{remark}
+
+%======================================================================
+\section{Concluding Remarks and Open Problems}\label{sec:open}
+%======================================================================
+
+We have established the exact $k^{4/3}$ asymptotic law of the Brouwer excess for all signed and magnetic Laplacians, both globally (constant $\copt = 3 \cdot 2^{-7/3}$) and within every chromatic class $\chi(G) \le r$ (constant $(1 - \frac{1}{r})\copt$), while pinning down the global third-order linear term to $[-\frac{1}{2}k, -\frac{1}{4}k]$. Several natural open problems remain:
+
+\begin{enumerate}[label=\textbf{Problem \arabic*.}, leftmargin=*]
+\item \textbf{Clique number versus chromatic number ($K_{r+1}$-free graphs).} Theorem~\ref{thm:turan-brouwer}(a)--(b) resolves the exact $k^{4/3}$ constant $(1 - \frac{1}{r})\copt$ for all $r$-colorable graphs ($\chi(G) \le r$), whereas for general $K_{r+1}$-free graphs ($\omega(G) \le r$) with unbounded chromatic number, Theorem~\ref{thm:turan-brouwer}(d) gives the larger factor $(1 - \frac{1}{r})^{1/3}\copt$. Does the sharper constant $(1 - \frac{1}{r})\copt$ hold for every $K_{r+1}$-free magnetic graph (in particular, every triangle-free magnetic graph with $r = 2$)?
+
+\item \textbf{Closing the remaining $\frac{1}{4}k$ third-order gap.} By Theorem~\ref{thm:main-upper}(b) and Theorem~\ref{thm:main-lower}, along the Taylor sequence $k = 2q^3 - q^2 + q + 1$,
+\[
+-\frac{1}{2} \le \liminf \frac{E_{\R}(k) - \frac{1}{2}k^2 - \copt k^{4/3}}{k}
+\le \limsup \frac{E_{\C}(k) - \frac{1}{2}k^2 - \copt k^{4/3}}{k}
+\le -\frac{1}{4}.
+\]
+By Remark~\ref{rem:etf-third-order}, the upper limit $-\frac{1}{4}$ would be attained if there exists an infinite family of real or complex equiangular tight frames of $n = k + t$ vectors in $\C^t$ with $t = (k/2)^{2/3} + o(k^{1/2})$. Does such an infinite ETF family exist, or is the true linear coefficient strictly smaller than $-\frac{1}{4}$?
+
+\item \textbf{Exact value of $E_{\R}(2)$ and $E_{\C}(2)$.} Theorem~\ref{thm:small-k}(c) gives $E_{\R}(2) \ge 1 + \sqrt{5} \approx 3.2361$ and $E_{\C}(2) \ge 2\sqrt{3} \approx 3.4641$, while~\eqref{eq:parametric-upper} at $\beta = 1$ gives $E_{\C}(2) \le 4.25$. Is $K_4$ globally extremal among all graphs at $k = 2$?
+
+\item \textbf{Higher-rank $U(d)$ connection Laplacians.} Given a rank-$d$ unitary connection $\Phi = (G, \{O_{uv}\}_{uv \in E})$ with $O_{uv} \in U(d)$, its connection Laplacian $L_\Phi$ on $\C^{nd}$ has trace $2dm$. Using the non-commutative trace identity $\tr(P_{uu} + P_{vv} - I_d) = \tr(P_{uu} P_{vv}) - \tr((I_d - P_{uu})(I_d - P_{vv}))$ for $0 \preceq P_{uu}, P_{vv} \preceq I_d$, it is natural to conjecture that
+\[
+S_k(L_\Phi) \le d m + \frac{k^2}{2d} + \frac{3}{2^{7/3} d^{1/3}}\, k^{4/3} + O(k).
+\]
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AndoLin2015}
+T.~Ando and M.~Lin,
+\emph{Proof of a conjectured lower bound on the chromatic number of a graph},
+Linear Algebra Appl. \textbf{485} (2015), 480--484.
+
+\bibitem{AOT2013}
+F.~Ashraf, G.~R.~Omidi, and B.~Tayfeh-Rezaie,
+\emph{On the sum of signless Laplacian eigenvalues of a graph},
+Linear Algebra Appl. \textbf{438} (2013), 4539--4546.
+
+\bibitem{Bahmani2018}
+A.~Bahmani,
+\emph{A counterexample to a conjecture of Wang and Hou on signed graphs},
+arXiv:1809.08594 (2018).
+
+\bibitem{BHP2001}
+R.~C.~Baker, G.~Harman, and J.~Pintz,
+\emph{The difference between consecutive primes, II},
+Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+
+\bibitem{BrouwerHaemers2012}
+A.~E.~Brouwer and W.~H.~Haemers,
+\emph{Spectra of Graphs},
+Universitext, Springer, New York, 2012.
+
+\bibitem{Cooper2021}
+J.~N.~Cooper,
+\emph{Constraints on Brouwer's Laplacian spectrum conjecture},
+Linear Algebra Appl. \textbf{615} (2021), 11--27.
+
+\bibitem{Fan1949}
+K.~Fan,
+\emph{On a theorem of Weyl concerning eigenvalues of linear transformations. I},
+Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 652--655.
+
+\bibitem{GodsilRoyle2001}
+C.~Godsil and G.~Royle,
+\emph{Algebraic Graph Theory},
+Graduate Texts in Mathematics, vol.~207, Springer, New York, 2001.
+
+\bibitem{HuxleyIwaniec1975}
+M.~N.~Huxley and H.~Iwaniec,
+\emph{Bombieri's theorem in short intervals},
+Mathematika \textbf{22} (1975), 188--194.
+
+\bibitem{KT2026}
+P.~K.~Kothari and S.~Tudose,
+\emph{On Brouwer's Laplacian conjecture},
+arXiv:2606.12197 (2026).
+
+\bibitem{MotzkinStraus1965}
+T.~S.~Motzkin and E.~G.~Straus,
+\emph{Maxima for graphs and a new proof of a theorem of Tur\'an},
+Canad. J. Math. \textbf{17} (1965), 533--540.
+
+\bibitem{Paley1933}
+R.~E.~A.~C.~Paley,
+\emph{On orthogonal matrices},
+J. Math. Phys. \textbf{12} (1933), 311--320.
+
+\bibitem{Taylor1977}
+D.~E.~Taylor,
+\emph{Regular $2$-graphs},
+Proc. London Math. Soc. (3) \textbf{35} (1977), 257--274.
+
+\bibitem{WangHou2018}
+D.~Wang and Y.~Hou,
+\emph{On the sum of Laplacian eigenvalues of a signed graph},
+Linear Algebra Appl. \textbf{555} (2018), 39--52.
+
+\bibitem{YZ2026}
+R.~Yuan and X.-D.~Zhang,
+\emph{On the Brouwer-type conjecture for signless Laplacian eigenvalues of graphs},
+arXiv:2609.31355 (2026).
+
+\bibitem{Zaslavsky1982}
+T.~Zaslavsky,
+\emph{Signed graphs},
+Discrete Appl. Math. \textbf{4} (1982), 47--74.
+
+\end{thebibliography}
+
+\end{document}
