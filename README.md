@@ -1,40 +1,35 @@
-# Chromatic, Magnetic, and Third-Order Sharp Brouwer-Type Eigenvalue Sum Bounds for Graph Laplacians
+# Chromatic Lorentzian Bounds, Third-Order Asymptotics, and End-to-End Lean 4 Formalization of Magnetic Brouwer Inequalities
 
-This repository contains the complete LaTeX manuscript, numerical verification script, and **full end-to-end Lean 4 formal verification** (5,269 lines, zero `sorry`s, zero custom axioms) for the paper:
+This repository contains the complete AMS-LaTeX manuscript, numerical verification script, and **full end-to-end Lean 4 + Mathlib formal verification** (5,269 lines, 31 kernel-verified theorems, zero `sorry`s, zero custom axioms) for the paper:
 
-> **Chromatic, Magnetic, and Third-Order Sharp Brouwer-Type Eigenvalue Sum Bounds for Graph Laplacians**
+> **Chromatic Lorentzian Bounds, Third-Order Asymptotics, and End-to-End Lean 4 Formalization of Magnetic Brouwer Inequalities**
 
-## Context and Relation to Concurrent Work
+---
 
-In concurrent independent work, Lluis Eriksson (*The Exact $k^{4/3}$ Signed Brouwer Excess: Universal Projection Bounds and Sharp Taylor Unitary Two-Graph Constructions*, AIRR preprint `ARR-2026-3HT44ESVZY95ABR7`, December 2026) established the global unweighted real-signed $k^{4/3}$ Brouwer excess law with exact constant $c_\star := 3 \cdot 2^{-7/3} \approx 0.595275$ via universal projection bounds and the $2$-blow-up of Taylor's unitary regular two-graph.
+## Context & Original Contributions
 
-This paper focuses on four primary advances beyond the global unweighted real-signed law, together with full Lean 4 formalization:
+For unweighted signed, complex magnetic, and quaternionic unit-gain Laplacians, L. Eriksson (December 1, 2026; AIRR preprints `ARR-2026-3HT44ESVZY95ABR7`, `ARR-2026-5KKKR2GY2E9MZT2S`, `ARR-2026-7QWGVECCR7953SDG`, Zenodo DOI `10.5281/zenodo.24731535`) established the global asymptotic breakdown law with leading constant $c_\star := 3 \cdot 2^{-7/3} \approx 0.595275$ via projection bounds (with $+4k^{7/6} + \frac{77}{2}k + 6912$ or $+\frac{9}{4}k + 224$ lower-order remainders) and $2$-blow-ups of Taylor's unitary regular two-graph, along with the $(n, k) = (4, 2)$ real-vs-complex separation on $K_4$ and standalone Mathlib-free integer algebraic Lean 4 kernels.
 
-## Main Results
+Building on this context, this repository contributes **three genuinely new advances** for arbitrary $[0,1]$-weighted Hermitian contraction-gain (magnetic) Laplacians $L_\Phi$ ($w_{uv} \in [0, 1]$, $|\varphi(u,v)| \le 1$, total weight $m = \frac{1}{2}\sum_{u,v} w_{uv}$):
 
-Let $G = (V, E)$ be a graph on $n$ vertices with edge weights $w_{uv} \in [0, 1]$, total edge weight $m = \frac{1}{2}\sum_{u,v} w_{uv}$, and Hermitian contraction-gain (magnetic) Laplacian $L_\Phi$. Denote by $S_k(L_\Phi) = \sum_{i=1}^k \lambda_i(L_\Phi)$ the sum of the $k$ largest eigenvalues, and set
-$$c_\star := \frac{3}{2^{7/3}} \approx 0.595275.$$
-
-1. **Chromatic & $r$-Partite Sharp Law via the Lorentzian Off-Diagonal Trace Lemma (Theorem 1.3 & Lemmas 5.1–5.2):**
-   - **Lorentzian off-diagonal trace inequality (Lemma 5.1)** & **exact $r$-colorable constant $(1-\frac{1}{r})c_\star$ (Theorem 1.3(a)–(b)):** for every $r$-colorable $[0,1]$-weighted magnetic graph ($r \ge 2$) and $k \ge 64$,
+1. **Exact Chromatic, $r$-Partite, and $K_{r+1}$-Free Theory (Theorem 1.3, Lemmas 5.1–5.2):**
+   - **Lorentzian Off-Diagonal Trace Lemma (Lemma 5.1):** A new trace inequality for PSD partitions $\sum_{a=1}^r M_a \preceq I$ controlling cross-block Frobenius norms via a Lorentzian bilinear form.
+   - **Exact $r$-Colorable Asymptotic Law (Theorem 1.3(a)–(b)):** For every $r \ge 2$, every $[0,1]$-weighted $r$-colorable magnetic graph ($\chi(G) \le r$), and all $k \ge 64$,
      $$S_k(L_\Phi) \le m + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + c_\star\, k^{4/3}\right) + O(k^{7/6}),$$
-     matched asymptotically for every $r \ge 2$ via random $r$-partition averaging of the Taylor $2$-blow-up, and via an **explicit unbalanced Paley–Hadamard bipartite blow-up** achieving $O(k)$ error for $r = 2$.
-   - **Hermitian $r$-partite positive square-energy pinching (Lemma 5.2) & Turán graphs $T(n,r)$ (Theorem 1.3(c)):** sharper $O(k)$ second-order error bound on balanced complete $r$-partite graphs.
-   - **General $K_{r+1}$-free magnetic graphs (Theorem 1.3(d)):** universal bound via Motzkin–Straus.
+     matched asymptotically by random $r$-partition averaging of Taylor $2$-blow-ups (and an explicit unbalanced Paley–Hadamard bipartite blow-up with $O(k)$ error for $r = 2$), proving that the exact asymptotic $k^{4/3}$ constant over all $r$-colorable signed and magnetic graphs is $(1 - \frac{1}{r})c_\star$.
+   - **Hermitian $r$-Partite Pinching & Turán $O(k)$ Bound (Lemma 5.2, Theorem 1.3(c)):** A positive square-energy pinching inequality for zero-diagonal-block Hermitian matrices yielding an $O(k)$-error bound on balanced complete $r$-partite graphs $T(n, r)$.
+   - **General $K_{r+1}$-Free Magnetic Graphs (Theorem 1.3(d)):** Universal clique-number bound via Motzkin–Straus.
 
-2. **Universal $[0,1]$-Weighted Complex Magnetic Extension & Sharpened $-\frac{1}{4}k$ Third-Order Bound (Theorem 1.1):**
-   - **Weighted complex magnetic universality (Theorem 1.1(a)):** for every $[0,1]$-weighted complex Hermitian contraction-gain graph $\Phi$ and every $1 \le k \le n$,
-     $$S_k(L_\Phi) < m + \binom{k+1}{2} + c_\star\, k^{4/3}.$$
-   - **Sharpened third-order bound matching ideal ETFs (Theorem 1.1(b)):** via a shifted pointwise decoupling lemma retaining the diagonal energy $-\frac{1}{2}\sum_u p_u^2$, for all $k \ge 16$,
+2. **Clean Weighted Universal Bound & Exact $-\frac{1}{4}k$ Third-Order Asymptotics (Theorem 1.1, Lemmas 2.1–2.2):**
+   - **Zero-Overhead Weighted Contraction-Gain Bound (Theorem 1.1(a)):** Via an elementary perfect-square **Basic Pointwise Decoupling Lemma (Lemma 2.1)**, for every $[0,1]$-weighted Hermitian contraction-gain graph and every $1 \le k \le n$:
+     $$S_k(L_\Phi) < m + \binom{k+1}{2} + c_\star\, k^{4/3}$$
+     with **no** $O(k^{7/6})$, $O(k)$, or additive constant overhead.
+   - **Exact $-\frac{1}{4}k$ Third-Order Bound (Theorem 1.1(b)):** Via a sharpened **Shifted Pointwise Decoupling Lemma (Lemma 2.2)** retaining the diagonal energy $-\frac{1}{2}\sum_u p_u^2$, for every $k \ge 16$:
      $$S_k(L_\Phi) \le m + \frac{k^2}{2} + c_\star\, k^{4/3} - \frac{k}{4} + O(k^{2/3}),$$
-     matching the exact third-order $-\frac{1}{4}k$ expansion of an ideal equiangular tight frame on $K_{k+t}$ and narrowing the global linear gap to $[-\frac{1}{2}k, -\frac{1}{4}k]$.
+     eliminating the $O(k^{7/6})$ remainder, matching the exact third-order $-\frac{1}{4}k$ expansion of an ideal equiangular tight frame on $K_{k+t}$ (Remark 6.1), and narrowing the global linear gap to $[-\frac{1}{2}k, -\frac{1}{4}k]$.
 
-3. **Complete-Graph ETF Extremals & Strict Real-vs-Complex Separation on $K_4$ (Theorem 1.4):**
-   - Exact complete-graph bound via equiangular tight frames (**Theorem 1.4(a)**) and universal $k=1$ bound (**Theorem 1.4(b)**).
-   - **Strict real-versus-complex separation already at $(n, k) = (4, 2)$:** $\max_\sigma S_2(L_\sigma(K_4)) = 7 + \sqrt{5} < 6 + 2\sqrt{3} = \max_\varphi S_2(L_\varphi(K_4))$ (**Theorem 1.4(c)**), plus the $K_6$ icosahedral conference-matrix realization $15 + 3\sqrt{5} > 21$ at $k = 3$.
-
-4. **Self-Contained Global Sharpness via Taylor's Unitary Two-Graph (Theorem 1.2 & Proposition 4.1):**
-   Using the $2$-blow-up of Taylor's unitary regular two-graph over $\mathbb{F}_{q^2}^3$ (concurrent with Eriksson, Dec 2026), the $k^{4/3}$ law is asymptotically sharp for both unweighted real signed and complex magnetic graphs, with exact constant $c_\star = 3 \cdot 2^{-7/3}$ and linear window $[-\frac{1}{2}k, -\frac{1}{4}k]$.
+3. **First End-to-End Spectral Graph Theory Lean 4 + Mathlib Formalization (5,269 lines, 31 Theorems, 0 `sorry`s):**
+   - Rather than certifying only scalar integer polynomial identities, our Lean 4 (`v4.16.0`) + Mathlib (`v4.16.0`) development formally defines `[0,1]`-weighted Hermitian contraction-gain magnetic graphs (`MagneticGraph`), proves `laplacian_isHermitian`, formalizes orthogonal projections (`OrthoProj`) and Ky Fan spectral projections, proves Motzkin–Straus from scratch, and kernel-checks every main theorem end to end (including self-contained formalizations of Proposition 4.1 and Theorem 1.4).
 
 ---
 
