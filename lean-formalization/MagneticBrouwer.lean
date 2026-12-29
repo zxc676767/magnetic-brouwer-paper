@@ -2,11 +2,12 @@ import MagneticBrouwer.Pointwise
 import MagneticBrouwer.UniversalUpper
 import MagneticBrouwer.LorentzianPartite
 import MagneticBrouwer.ExtremalConstructions
+import MagneticBrouwer.CompleteAudit
 
 /-!
-# Formal Verification of "Sharp Brouwer-Type Eigenvalue Sum Bounds for Signed and Magnetic Graph Laplacians"
+# Formal Verification of "Chromatic Lorentzian Bounds, Third-Order Asymptotics, and End-to-End Lean 4 Formalization of Magnetic Brouwer Inequalities"
 
-This top-level file imports all four formalization modules and runs `#print axioms`
+This top-level file imports all five formalization modules and runs `#print axioms`
 on every main lemma and theorem to verify that all proofs depend solely on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`
 and zero custom axioms.
@@ -50,3 +51,15 @@ and zero custom axioms.
 #print axioms MagneticBrouwer.theorem_1_4_c_separation
 #print axioms MagneticBrouwer.theorem_1_4_c_k6_icosahedral
 #print axioms MagneticBrouwer.remark_6_1_etf_identity
+
+-- Complete Audit Module: Contraction Ky Fan, Exact Equality Iff, Explicit Eigenvalue Bounds,
+-- Finite Permutation Averaging (Theorems 1.2 & 1.3(b)), and Full Bipartite Hadamard Laplacian
+#print axioms MagneticBrouwer.scalar_ky_fan
+#print axioms MagneticBrouwer.ky_fan_trace_le_eigenvalue_sum
+#print axioms MagneticBrouwer.theorem_1_4_c_k4_real_attained
+#print axioms MagneticBrouwer.theorem_1_4_c_k4_complex_eigenvalues
+#print axioms MagneticBrouwer.theorem_1_4_c_k6_icosahedral_eigenvalues
+#print axioms MagneticBrouwer.theorem_1_4_a_equality_iff
+#print axioms MagneticBrouwer.ky_fan_subset_averaging
+#print axioms MagneticBrouwer.ky_fan_r_partite_averaging
+#print axioms MagneticBrouwer.theorem_1_3_b_bipartite_hadamard_laplacian

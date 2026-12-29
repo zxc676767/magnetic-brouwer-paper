@@ -1,6 +1,6 @@
 # Chromatic Lorentzian Bounds, Third-Order Asymptotics, and End-to-End Lean 4 Formalization of Magnetic Brouwer Inequalities
 
-This repository contains the complete AMS-LaTeX manuscript, numerical verification script, and **full end-to-end Lean 4 + Mathlib formal verification** (5,269 lines, 31 kernel-verified theorems, zero `sorry`s, zero custom axioms) for the paper:
+This repository contains the complete AMS-LaTeX manuscript, compiled PDF, numerical verification script, and **full end-to-end Lean 4 + Mathlib formal verification** (6,998 lines across 5 modules, 40 kernel-verified theorems, zero `sorry`s, zero warnings, zero custom axioms) for the paper:
 
 > **Chromatic Lorentzian Bounds, Third-Order Asymptotics, and End-to-End Lean 4 Formalization of Magnetic Brouwer Inequalities**
 
@@ -28,8 +28,8 @@ Building on this context, this repository contributes **three genuinely new adva
      $$S_k(L_\Phi) \le m + \frac{k^2}{2} + c_\star\, k^{4/3} - \frac{k}{4} + O(k^{2/3}),$$
      eliminating the $O(k^{7/6})$ remainder, matching the exact third-order $-\frac{1}{4}k$ expansion of an ideal equiangular tight frame on $K_{k+t}$ (Remark 6.1), and narrowing the global linear gap to $[-\frac{1}{2}k, -\frac{1}{4}k]$.
 
-3. **First End-to-End Spectral Graph Theory Lean 4 + Mathlib Formalization (5,269 lines, 31 Theorems, 0 `sorry`s):**
-   - Rather than certifying only scalar integer polynomial identities, our Lean 4 (`v4.16.0`) + Mathlib (`v4.16.0`) development formally defines `[0,1]`-weighted Hermitian contraction-gain magnetic graphs (`MagneticGraph`), proves `laplacian_isHermitian`, formalizes orthogonal projections (`OrthoProj`) and Ky Fan spectral projections, proves Motzkin–Straus from scratch, and kernel-checks every main theorem end to end (including self-contained formalizations of Proposition 4.1 and Theorem 1.4).
+3. **First End-to-End Spectral Graph Theory Lean 4 + Mathlib Formalization (6,998 lines, 40 Theorems, 0 `sorry`s):**
+   - Rather than certifying only scalar integer polynomial identities, our Lean 4 (`v4.16.0`) + Mathlib (`v4.16.0`) development formally defines `[0,1]`-weighted Hermitian contraction-gain magnetic graphs (`MagneticGraph`), proves `laplacian_isHermitian`, formalizes orthogonal projections (`OrthoProj`), full contraction Ky Fan bounds ($0 \preceq Q \preceq I$), Motzkin–Straus from scratch, finite $S_n$-averaging for Theorems 1.2 & 1.3(b), full bipartite Hadamard blow-up Laplacian spectra, exact $1 \le k < n$ equality characterizations, and explicit eigenvalue attainments for $K_4$ and $K_6$ end to end. Only the three external classical existence/prime-distribution theorems cited in asymptotic passages (Taylor 1977, Baker–Harman–Pintz 2001, Paley 1933 / Huxley–Iwaniec 1975) remain external citations.
 
 ---
 
@@ -38,24 +38,26 @@ Building on this context, this repository contributes **three genuinely new adva
 ```text
 .
 ├── paper.tex                                        # Complete AMS-LaTeX manuscript
+├── paper.pdf                                        # Compiled manuscript PDF
 ├── verify.ps1                                       # Numerical verification script
 └── lean-formalization/                              # Complete Lean 4 + Mathlib v4.16.0 formalization
     ├── lean-toolchain                               # leanprover/lean4:v4.16.0
     ├── lakefile.toml
     ├── lake-manifest.json
-    ├── MagneticBrouwer.lean                         # Top-level entry point & #print axioms audit
+    ├── MagneticBrouwer.lean                         # Top-level entry point & #print axioms audit (40 theorems)
     └── MagneticBrouwer/
         ├── Pointwise.lean                           # Lemmas 2.1–2.2, 4-term AM-GM, parameter optimization
         ├── UniversalUpper.lean                      # Theorems 1.1(a)–(b), Motzkin–Straus, Theorem 1.3(d)
         ├── LorentzianPartite.lean                   # Lemmas 5.1–5.2, Theorems 1.3(a) & 1.3(c)
-        └── ExtremalConstructions.lean               # Prop. 4.1, Theorems 1.3(b), 1.4(a)–(c), Remark 6.1
+        ├── ExtremalConstructions.lean               # Prop. 4.1, Theorems 1.3(b), 1.4(a)–(c), Remark 6.1
+        └── CompleteAudit.lean                       # Contraction Ky Fan, S_n averaging, bipartite Hadamard L_Σ, Thm 1.4(a),(c)
 ```
 
 ---
 
 ## Formal Verification Status (Lean 4 `v4.16.0` + Mathlib `v4.16.0`)
 
-All **31 core lemmas and theorems** in `MagneticBrouwer.lean` have been kernel-checked by Lean 4 (`v4.16.0`) with **zero `sorry`s, zero `admit`s, zero warnings, and zero custom axioms**. Running `#print axioms` on every formalized result confirms dependence solely on Lean's standard classical axioms:
+All **40 core lemmas and theorems** in `MagneticBrouwer.lean` have been kernel-checked by Lean 4 (`v4.16.0`) with **zero `sorry`s, zero `admit`s, zero warnings, and zero custom axioms**. Running `#print axioms` on every formalized result confirms dependence solely on Lean's standard classical axioms:
 
 ```text
 [propext, Classical.choice, Quot.sound]
@@ -63,11 +65,12 @@ All **31 core lemmas and theorems** in `MagneticBrouwer.lean` have been kernel-c
 
 | Module | Lines | Formalized Results |
 | :--- | ---: | :--- |
-| `MagneticBrouwer/Pointwise.lean` | 657 | `pointwise_basic` (Lem. 2.1), `pointwise_shifted` (Lem. 2.2), `am_gm_four_term`, `param_opt_clean`, `param_opt_shifted` |
-| `MagneticBrouwer/UniversalUpper.lean` | 998 | `theorem_1_1_a_eigenvalues` (Thm. 1.1(a)), `theorem_1_1_b_eigenvalues` (Thm. 1.1(b)), `motzkin_straus`, `theorem_1_3_d_kr1_free` (Thm. 1.3(d)) |
-| `MagneticBrouwer/LorentzianPartite.lean` | 2,021 | `lorentzian_reverse_cs`, `lorentzian_offdiag_trace` (Lem. 5.1), `hermitian_r_partite_pinching` (Lem. 5.2), `theorem_1_3_a_r_colorable` (Thm. 1.3(a)), `theorem_1_3_c_turan_bound` (Thm. 1.3(c)) |
-| `MagneticBrouwer/ExtremalConstructions.lean` | 1,541 | `prop_4_1_taylor_blowup` (Prop. 4.1), `hadamard_blowup_gram_ge` (Thm. 1.3(b)), `theorem_1_4_a_complete_graph` (Thm. 1.4(a)), `theorem_1_4_b_k1_bound` (Thm. 1.4(b)), `theorem_1_4_c_k4_complex`, `theorem_1_4_c_k4_real_upper`, `theorem_1_4_c_separation`, `theorem_1_4_c_k6_icosahedral` (Thm. 1.4(c)), `remark_6_1_etf_identity` (Rem. 6.1) |
-| `MagneticBrouwer.lean` | 52 | Top-level import and `#print axioms` verification for all 31 theorems |
+| `MagneticBrouwer/Pointwise.lean` | 672 | `pointwise_basic` (Lem. 2.1), `pointwise_shifted` (Lem. 2.2), `am_gm_four_term`, `param_opt_clean`, `param_opt_shifted` |
+| `MagneticBrouwer/UniversalUpper.lean` | 1,036 | `theorem_1_1_a_eigenvalues` (Thm. 1.1(a)), `theorem_1_1_b_eigenvalues` (Thm. 1.1(b)), `motzkin_straus`, `theorem_1_3_d_kr1_free` (Thm. 1.3(d)) |
+| `MagneticBrouwer/LorentzianPartite.lean` | 2,070 | `lorentzian_reverse_cs`, `lorentzian_offdiag_trace` (Lem. 5.1), `hermitian_r_partite_pinching` (Lem. 5.2), `theorem_1_3_a_r_colorable` (Thm. 1.3(a)), `theorem_1_3_c_turan_bound` (Thm. 1.3(c)) |
+| `MagneticBrouwer/ExtremalConstructions.lean` | 1,572 | `prop_4_1_taylor_blowup` (Prop. 4.1), `hadamard_blowup_gram_ge` (Thm. 1.3(b)), `theorem_1_4_a_complete_graph` (Thm. 1.4(a)), `theorem_1_4_b_k1_bound` (Thm. 1.4(b)), `theorem_1_4_c_k4_complex`, `theorem_1_4_c_k4_real_upper`, `theorem_1_4_c_separation`, `theorem_1_4_c_k6_icosahedral` (Thm. 1.4(c)), `remark_6_1_etf_identity` (Rem. 6.1) |
+| `MagneticBrouwer/CompleteAudit.lean` | 1,583 | `scalar_ky_fan`, `ky_fan_trace_le_eigenvalue_sum` (contraction Ky Fan $0 \preceq Q \preceq I$), `theorem_1_4_a_equality_iff`, `theorem_1_4_c_k4_real_attained`, `theorem_1_4_c_k4_complex_eigenvalues`, `theorem_1_4_c_k6_icosahedral_eigenvalues`, `ky_fan_subset_averaging` (Thm. 1.2), `ky_fan_r_partite_averaging` (Thm. 1.3(b)), `theorem_1_3_b_bipartite_hadamard_laplacian` (Thm. 1.3(b) full $L_\Sigma$) |
+| `MagneticBrouwer.lean` | 65 | Top-level import and `#print axioms` verification for all 40 theorems |
 
 ### Reproducing the Formal Verification
 
