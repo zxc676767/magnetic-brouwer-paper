@@ -38,9 +38,9 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\copt}{c_{\star}}
 
-\title[Sharp Brouwer-Type Bounds for Signed and Magnetic Laplacians]{%
-Sharp Brouwer-Type Eigenvalue Sum Bounds for\\
-Signed and Magnetic Graph Laplacians}
+\title[Chromatic, Magnetic, and Third-Order Brouwer Bounds]{%
+Chromatic, Magnetic, and Third-Order Sharp Brouwer-Type\\
+Eigenvalue Sum Bounds for Graph Laplacians}
 
 \author{Research Manuscript}
 \date{December 29, 2026}
@@ -51,29 +51,17 @@ Signed and Magnetic Graph Laplacians}
 \begin{document}
 
 \begin{abstract}
-Brouwer's Laplacian conjecture---recently resolved for both the combinatorial Laplacian $L(G)$ and the signless Laplacian $Q(G)$---asserts that the sum $S_k$ of the $k$ largest eigenvalues of a simple graph $G$ with $m$ edges satisfies $S_k \le m + \binom{k+1}{2}$. In sharp contrast, for signed graph Laplacians $L_\sigma(G) = D(G) - A_\sigma(G)$, Wang and Hou's conjectural bound $S_k \le m + \binom{k+1}{2} + 1$ was refuted by Bahmani, and Cooper showed that random signed complete graphs violate $m + \binom{k+1}{2}$ by $\Omega(k)$. The true order of magnitude and optimal constants governing the universal excess $S_k(L_\Phi) - m$ over all signed and complex unit-gain (magnetic) graphs have remained unknown.
+Brouwer's Laplacian conjecture---recently resolved for both the combinatorial Laplacian $L(G)$ and the signless Laplacian $Q(G)$---asserts that the sum $S_k$ of the $k$ largest eigenvalues of a simple graph $G$ with $m$ edges satisfies $S_k \le m + \binom{k+1}{2}$. For unweighted real signed graph Laplacians $L_\sigma(G) = D(G) - A_\sigma(G)$, this bound fails by $\Theta(k^{4/3})$, and in concurrent independent work Eriksson (December 2026) established the exact global signed excess constant $\copt := 3 \cdot 2^{-7/3} \approx 0.595275$ via universal projection bounds and the $2$-blow-up of Taylor's unitary regular two-graph.
 
-In this paper, we determine the exact asymptotic law of the Brouwer excess for all signed graphs and, more generally, all $[0,1]$-weighted Hermitian contraction-gain (magnetic) Laplacians $L_\Phi$, both globally and within every chromatic class $\chi(G) \le r$. Setting $\copt := 3 \cdot 2^{-7/3} \approx 0.595275$, we prove that for every $[0,1]$-weighted Hermitian contraction-gain graph $\Phi$ of total edge weight $m$ and every $1 \le k \le n$,
-\[
-S_k(L_\Phi) < m + \binom{k+1}{2} + \copt\, k^{4/3},
-\]
-and via a sharpened shifted pointwise decoupling lemma that retains the diagonal energy $-\frac{1}{2}\sum_u p_u^2$, we prove that for all $k \ge 16$,
-\[
-S_k(L_\Phi) \le m + \frac{k^2}{2} + \copt\, k^{4/3} - \frac{k}{4} + O(k^{2/3}),
-\]
-where the linear term $-\frac{1}{4}k$ matches the exact third-order expansion of an ideal equiangular tight frame on $K_{k+t}$. Using the $2$-blow-up of Taylor's unitary regular two-graph over $\F_{q^2}^3$ together with a Ky Fan subspace-averaging argument and prime gap estimates, we show that the $k^{4/3}$ law is asymptotically sharp already for unweighted real signed complete graphs:
-\[
-\lim_{k \to \infty} \frac{\sup_{(G,\sigma)} \bigl(S_k(L_\sigma(G)) - |E(G)|\bigr) - \frac{1}{2}k^2}{k^{4/3}}
-= \lim_{k \to \infty} \frac{\sup_{(G,\varphi)} \bigl(S_k(L_\varphi(G)) - |E(G)|\bigr) - \frac{1}{2}k^2}{k^{4/3}}
-= \frac{3}{2^{7/3}},
-\]
-with the third-order gap narrowed to at most $\frac{1}{4}k$.
-
-For graphs of bounded chromatic number $\chi(G) \le r$ ($r \ge 2$), we prove a new Lorentzian off-diagonal trace inequality for positive semidefinite partitions $\sum_{a=1}^r M_a \preceq I$ and combine it with a heavy--light threshold decomposition to obtain the universal sharp upper bound
+In this paper, we establish the exact chromatic, weighted complex magnetic, third-order, and small-$k$ theory of the Brouwer excess for all $[0,1]$-weighted Hermitian contraction-gain (magnetic) Laplacians $L_\Phi$. First, for every chromatic class $\chi(G) \le r$ ($r \ge 2$), we prove a new \emph{Lorentzian Off-Diagonal Trace Lemma} for positive semidefinite partitions $\sum_{a=1}^r M_a \preceq I$ and combine it with a heavy--light threshold decomposition to obtain the universal sharp bound
 \[
 S_k(L_\Phi) \le m + \left(1 - \frac{1}{r}\right)\left(\frac{k^2}{2} + \copt\, k^{4/3}\right) + O(k^{7/6}),
 \]
-and prove via random $r$-partition averaging of the Taylor $2$-blow-up (and explicit unbalanced Paley--Hadamard blow-ups with $O(k)$ error for $r = 2$) that the exact asymptotic $k^{4/3}$ constant over all $r$-colorable signed and magnetic graphs is $(1 - \frac{1}{r})\copt$. We also establish a clique-number bound for general $K_{r+1}$-free magnetic graphs via Motzkin--Straus, a Hermitian $r$-partite pinching bound for balanced complete $r$-partite graphs $T(n,r)$, exact complete-graph extremality via equiangular tight frames, and a strict real-versus-complex separation already at $(n,k) = (4,2)$.
+and prove via random $r$-partition averaging of the Taylor $2$-blow-up---together with an explicit unbalanced Paley--Hadamard bipartite blow-up achieving $O(k)$ error for $r = 2$ and a Hermitian $r$-partite positive square-energy pinching bound on $T(n,r)$---that the exact asymptotic $k^{4/3}$ constant over all $r$-colorable signed and magnetic graphs is $(1 - \frac{1}{r})\copt$. We also obtain a Motzkin--Straus bound for general $K_{r+1}$-free magnetic graphs. Second, we extend the universal $k^{4/3}$ law to all $[0,1]$-weighted complex Hermitian contraction-gain Laplacians, proving $S_k(L_\Phi) < m + \binom{k+1}{2} + \copt\, k^{4/3}$ for all $1 \le k \le n$, and via a sharpened shifted pointwise decoupling lemma that retains the diagonal energy $-\frac{1}{2}\sum_u p_u^2$, we establish the third-order bound
+\[
+S_k(L_\Phi) \le m + \frac{k^2}{2} + \copt\, k^{4/3} - \frac{k}{4} + O(k^{2/3}) \qquad (k \ge 16),
+\]
+whose linear coefficient $-\frac{1}{4}k$ matches the exact third-order expansion of an ideal equiangular tight frame on $K_{k+t}$ and narrows the global linear gap to $[-\frac{1}{2}k, -\frac{1}{4}k]$. Finally, we characterize exact complete-graph extremals via equiangular tight frames and prove a strict real-versus-complex separation already on $K_4$ at $k = 2$: $\max_\sigma S_2(L_\sigma(K_4)) = 7 + \sqrt{5} < 6 + 2\sqrt{3} = \max_\varphi S_2(L_\varphi(K_4))$.
 \end{abstract}
 
 \maketitle
@@ -105,14 +93,16 @@ Magnetic Laplacians arise ubiquitously in discrete gauge theory, tight-binding m
 
 Because $L(G)$ and $Q(G)$ both obey~\eqref{eq:brouwer}--\eqref{eq:signless-brouwer}, it was natural to ask whether signed or magnetic Laplacians obey a similar bound. Indeed, Wang and Hou~\cite{WangHou2018} conjectured that every signed graph $\Sigma = (G,\sigma)$ satisfies $S_k(L_\Sigma) \le m + \binom{k+1}{2} + 1$. However, Bahmani~\cite{Bahmani2018} refuted this conjecture by finding explicit counterexamples on signed $K_7$ and $K_8$ for $k = 4,5$. Subsequently, Cooper~\cite{Cooper2021} showed that a uniformly random signing of $K_n$ asymptotically almost surely violates Brouwer's bound~\eqref{eq:brouwer} by $\Omega(n)$ (i.e., $\Omega(k)$ at $k = n - \Theta(\sqrt{n})$).
 
-This leaves a fundamental open problem in spectral graph theory:
-\begin{quote}
-\emph{For a fixed integer $k \ge 1$, is the Brouwer excess $S_k(L_\Phi) - m$ uniformly bounded by a function of $k$ alone (independent of $n$ and $m$) over all signed and magnetic graphs? If so, what are its exact asymptotic growth rate and optimal constants as $k \to \infty$, both globally and within natural structural classes such as $r$-colorable or $K_{r+1}$-free graphs?}
-\end{quote}
-A priori it is not obvious that $S_k(L_\Phi) - m$ is bounded independently of $n$ and $m$, nor whether the true deviation above $\frac{1}{2}k^2$ is $\Theta(k)$ (as suggested by random signed complete graphs), $\Theta(k^{3/2})$, or an intermediate power, nor whether complex phases $\varphi \in \T$ permit a strictly larger asymptotic excess than real signs $\sigma \in \{-1,+1\}$.
+In concurrent independent work, Eriksson~\cite{Eriksson2026} (December 2026) resolved the global unweighted real-signed asymptotic problem, proving that the universal signed Brouwer excess scales as $\frac{1}{2}k^2 + \copt\, k^{4/3}$ with exact leading constant $\copt := 3 \cdot 2^{-7/3}$ via universal projection bounds and the $2$-blow-up of Taylor's unitary regular two-graph. This opens four deeper structural and quantitative questions in spectral graph theory:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Chromatic and $r$-partite structure:} What is the exact asymptotic $k^{4/3}$ constant over all $r$-colorable graphs ($\chi(G) \le r$, $r \ge 2$), and what sharper bounds govern balanced complete $r$-partite graphs $T(n,r)$ and general $K_{r+1}$-free graphs?
+\item \emph{Weighted complex magnetic universality:} Does the exact $k^{4/3}$ law extend without loss to arbitrary $[0,1]$-weighted complex Hermitian contraction-gain (magnetic) Laplacians $L_\Phi$, or do complex phases $\varphi \in \T$ and fractional weights enlarge the asymptotic excess?
+\item \emph{Third-order accuracy:} What is the optimal linear $O(k)$ correction beyond $\frac{1}{2}k^2 + \copt\, k^{4/3}$, and how closely does a universal bound match the $-\frac{1}{4}k$ third-order expansion of an ideal equiangular tight frame (ETF)?
+\item \emph{Exact small-$k$ extremality and real-vs-complex separation:} Although real and complex gains coincide to second order asymptotically, at what exact $(n,k)$ do complex magnetic gains strictly outperform real signs?
+\end{enumerate}
 
 \subsection{Main Results}
-We resolve these questions completely. Define the universal real-signed and complex-magnetic Brouwer excess functions by
+We answer all four questions while also giving a self-contained treatment of the global $k^{4/3}$ law and Taylor $2$-blow-up (concurrent with Eriksson~\cite{Eriksson2026}) that feeds directly into our chromatic lower bounds and third-order analysis. Define the universal real-signed and complex-magnetic Brouwer excess functions by
 \[
 E_{\R}(k) := \sup_{(G,\sigma)} \Bigl(S_k\bigl(L_\sigma(G)\bigr) - |E(G)|\Bigr),
 \qquad
@@ -123,7 +113,9 @@ where the suprema range over all finite simple graphs $G$ of order $n \ge k$ and
 \copt := \frac{3}{2^{7/3}} = \frac{3}{4 \cdot 2^{1/3}} \approx 0.59527539.
 \]
 
-Our first main theorem gives both a clean all-$k$ universal upper bound and a sharpened third-order bound whose linear term is $-\frac{1}{4}k$.
+Our main original advances are: (1) the exact chromatic law $(1 - \frac{1}{r})\copt$ for every $r \ge 2$ via a new \emph{Lorentzian Off-Diagonal Trace Lemma} (Lemma~\ref{lem:lorentzian-trace}), matched by random $r$-partition averaging and an explicit $O(k)$-error Paley--Hadamard bipartite blow-up, alongside a Hermitian $r$-partite pinching bound on $T(n,r)$ and a Motzkin--Straus $K_{r+1}$-free bound (Theorem~\ref{thm:turan-brouwer}); (2) universal extension of the $k^{4/3}$ bound to all $[0,1]$-weighted complex Hermitian contraction-gain Laplacians (Theorem~\ref{thm:main-upper}(a)); (3) the sharpened third-order universal bound $-\frac{1}{4}k$ via shifted pointwise decoupling matching ideal ETFs (Theorem~\ref{thm:main-upper}(b)); and (4) exact complete-graph ETF extremality and the strict real-versus-complex separation $7+\sqrt{5} < 6+2\sqrt{3}$ on $K_4$ at $k=2$ (Theorem~\ref{thm:small-k}).
+
+Our first theorem establishes both the universal $[0,1]$-weighted complex magnetic upper bound and the sharpened third-order bound whose linear term is $-\frac{1}{4}k$.
 
 \begin{theorem}[Universal Magnetic Brouwer Bound]\label{thm:main-upper}
 Let $\Phi = (V, w, \varphi)$ be a $[0,1]$-weighted Hermitian contraction-gain graph of order $n$ and total edge weight $m = \sum_{u < v} w_{uv}$.
@@ -151,7 +143,7 @@ S_k(L_\Phi) \le m + \frac{k^2}{2} + \frac{3}{2^{7/3}}\, k^{4/3} - \frac{k}{4} + 
 
 Thus, the quadratic term $\frac{1}{2}k^2$ of Brouwer's bound survives intact for all weighted magnetic Laplacians, while the sub-quadratic correction is uniformly bounded by $\copt\, k^{4/3} - \frac{1}{4}k + O(k^{2/3})$, completely independent of $n$ and $m$. Remarkably, the linear coefficient $-\frac{1}{4}k$ in~\eqref{eq:sharp-linear} agrees identically with the third-order expansion of an ideal equiangular tight frame on $K_{k+t}$ at $t = (k/2)^{2/3}$ (see Remark~\ref{rem:etf-third-order}).
 
-Our second main theorem shows that the exponent $4/3$ and the exact constant $\copt = 3 \cdot 2^{-7/3}$ are both \emph{sharp}---and are already attained by unweighted real signed complete graphs.
+Our second theorem records the global asymptotic sharpness of the exponent $4/3$ and constant $\copt = 3 \cdot 2^{-7/3}$ via the $2$-blow-up of Taylor's unitary regular two-graph (obtained concurrently and independently for unweighted real signed graphs by Eriksson~\cite{Eriksson2026}), establishing that complex magnetic gains yield the same second-order constant as unweighted real signs and pinning down the global third-order linear term to $[-\frac{1}{2}k, -\frac{1}{4}k]$.
 
 \begin{theorem}[Asymptotic Sharpness via Taylor's Unitary Two-Graph]\label{thm:main-lower}
 For every odd prime power $q$, set $N = q^3 + 1$, $n = 2N = 2(q^3 + 1)$, $t = q^2 - q + 1$, and $k = n - t = 2q^3 - q^2 + q + 1$. There exists an explicit real signed complete graph $\Sigma_q = (K_n, \sigma_q)$ (the $2$-blow-up of Taylor's unitary regular two-graph over $\F_{q^2}^3$) such that
@@ -174,7 +166,7 @@ and the third-order linear term is pinned down to $[-\frac{1}{2}, -\frac{1}{4}]$
 
 Note how sharply this contrasts with random signed complete graphs (Cooper~\cite{Cooper2021}): because the spectrum of a random $\pm 1$ Wigner matrix obeys the semicircle law on $[-2\sqrt{n}, 2\sqrt{n}]$, excluding its $t$ largest eigenvalues yields at most $2t\sqrt{n} - \frac{1}{2}t^2 \le 2n = O(k)$ above $m + \frac{1}{2}k^2$. Reaching the true $\Theta(k^{4/3})$ threshold requires highly structured algebraic sign patterns whose spectra exhibit massive eigenvalue concentration at the extremal edge, precisely as occurs in $2$-blow-ups of regular two-graphs with $t \asymp n^{2/3}$.
 
-Our third main theorem completely determines the exact asymptotic $k^{4/3}$ law for \emph{every} chromatic class $\chi(G) \le r$ ($r \ge 2$), establishes a sharper $O(k)$ bound on balanced complete $r$-partite graphs $T(n,r)$ (with a completely explicit Paley--Hadamard construction for $r = 2$), and gives a clique-number bound for general $K_{r+1}$-free graphs.
+Our third main theorem---and the central structural contribution of this paper---completely determines the exact asymptotic $k^{4/3}$ law for \emph{every} chromatic class $\chi(G) \le r$ ($r \ge 2$), establishes a sharper $O(k)$ bound on balanced complete $r$-partite graphs $T(n,r)$ (with a completely explicit Paley--Hadamard construction for $r = 2$), and gives a clique-number bound for general $K_{r+1}$-free magnetic graphs.
 
 \begin{theorem}[Exact Law for $r$-Colorable Graphs and $K_{r+1}$-Free Refinements]\label{thm:turan-brouwer}
 Let $r \ge 2$ be an integer.
@@ -831,6 +823,11 @@ Universitext, Springer, New York, 2012.
 J.~N.~Cooper,
 \emph{Constraints on Brouwer's Laplacian spectrum conjecture},
 Linear Algebra Appl. \textbf{615} (2021), 11--27.
+
+\bibitem{Eriksson2026}
+L.~Eriksson,
+\emph{The exact $k^{4/3}$ signed Brouwer excess: universal projection bounds and sharp Taylor unitary two-graph constructions},
+AIRR preprint \texttt{ARR-2026-3HT44ESVZY95ABR7}, December 2026.
 
 \bibitem{Fan1949}
 K.~Fan,
